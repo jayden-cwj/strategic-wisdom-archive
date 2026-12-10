@@ -42,7 +42,7 @@ history:
   primary_builders_ko: "베네치아 공화국"
   construction_duration_en: "First ring 1593–1623; outer ravelins and lunettes expanded through 1813"
   construction_duration_ko: "1차 방어선 1593–1623년; 외곽 보루 및 반월보 1813년까지 확장"
-  total_length: "7 km symmetrical nine-pointed star perimeter with 3 concentric rings"
+  total_length: "Symmetrical nine-pointed star plan with nine bastions, nine ravelins and nine lunettes"
 
 attribution:
   - phase_en: "Venetian Ideal Fortress City (1593–1623)"

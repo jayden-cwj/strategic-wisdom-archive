@@ -40,9 +40,9 @@ history:
   period_ko: "1930–1940년 (프랑스 제3공화국 전간기)"
   primary_builders_en: "French Republic (CORF — Commission for the Organization of Fortified Regions)"
   primary_builders_ko: "프랑스 공화국 (요새지역편성위원회 CORF)"
-  construction_duration_en: "10 years (1929–1939), costing over 3 billion francs"
-  construction_duration_ko: "10년 (1929–1939년), 약 30억 프랑 이상 투입"
-  total_length: "Approx. 450 km of interconnected bunkers, casemates, and underground ouvrages"
+  construction_duration_en: "10 years (1929–1939), initially funded at about 2.9 billion francs, with costs reportedly doubling by 1940"
+  construction_duration_ko: "10년 (1929–1939년), 초기 약 29억 프랑 승인, 1940년까지 비용이 두 배로 늘었다고 전해짐"
+  total_length: "Roughly 280 miles (about 450 km) by one common count, with the main fortified works covering far less; sources vary, of interconnected bunkers, casemates, and underground ouvrages"
 
 attribution:
   - phase_en: "CORF Subterranean Line Construction (1930–1938)"
@@ -62,8 +62,8 @@ famous_siege:
   year: 1940
   duration_en: "May 10 – June 25, 1940 (Battle of France)"
   duration_ko: "1940년 5월 10일 – 6월 25일 (프랑스 공방전)"
-  defender_en: "French Fortress Troops (~220,000 garrisoned along the line)"
-  defender_ko: "프랑스 요새 수비군 (약 22만 명 주둔)"
+  defender_en: "French Fortress Troops (garrison size in May 1940 not reliably documented)"
+  defender_ko: "프랑스 요새 수비군 (1940년 5월 기준 정확한 주둔 규모는 기록이 불분명)"
   attacker_en: "German Wehrmacht (Army Group A bypassing through Ardennes)"
   attacker_ko: "독일 국방군 (아르덴 숲 돌파 기갑 부대)"
   outcome_en: "The main fortifications actually held every direct assault — but German mechanized forces bypassed them through the Ardennes, encircling the line from behind"

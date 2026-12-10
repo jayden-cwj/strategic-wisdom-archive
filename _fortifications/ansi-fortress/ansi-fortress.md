@@ -22,8 +22,8 @@ year: 645  # Year of the famous siege
 # Special Attributes & Tags (unique characteristics beyond standard metrics)
 special_attributes:
   - tag: "legendary-siege"
-    label_en: "Legendary 3-Month Siege Defense"
-    label_ko: "전설적인 3개월 포위전 방어"
+    label_en: "Legendary Multi-Month Siege Defense"
+    label_ko: "전설적인 장기 포위전 방어"
   - tag: "strategic-turning-point"
     label_en: "Strategic Turning Point in Goguryeo-Tang War"
     label_ko: "고구려-당 전쟁의 전략적 전환점"
@@ -71,13 +71,13 @@ attribution:
 # Famous Siege Information
 famous_siege:
   year: 645
-  duration_en: "3 months (60+ days of intense combat)"
-  duration_ko: "3개월 (60일 이상의 치열한 전투)"
+  duration_en: "Roughly 2–3 months in 645 (sources differ: 60+ days to about three months)"
+  duration_ko: "약 2~3개월 (자료에 따라 60일 이상~약 3개월)"
   defender_en: "Yang Manchun (Goguryeo Commander)"
   defender_ko: "양만춘 (고구려 사령관)"
   attacker_en: "Emperor Taizong of Tang (Li Shimin)"
   attacker_ko: "당 태종 (이세민)"
-  tang_forces: "150,000+ troops with siege weapons"
+  tang_forces: "Large Tang army with siege weapons (150,000 is often cited as the size of the Goguryeo-Malgal relief force, not the Tang army; Tang estimates vary)"
   goguryeo_garrison: "Estimated 5,000-10,000 defenders"
   outcome_en: "Goguryeo victory - Tang forces withdrew due to casualties, supply shortages, and approaching winter"
   outcome_ko: "고구려 승리 - 당군은 사상자, 보급 부족, 다가오는 겨울로 인해 철수"
@@ -98,8 +98,8 @@ defense_features:
     feature_ko: "방어 탑이 있는 강화된 문"
 
 # Key Insight (for Newsletter - Activity 2)
-key_insight_en: "Ansi Fortress demonstrates that superior numbers and technology don't guarantee victory against a well-defended position with determined leadership. Commander Yang Manchun's 3-month defense against Emperor Taizong's 150,000-strong army proved that strategic positioning, morale, and intelligent resource management can overcome overwhelming force. This battle changed the course of East Asian history and forced one of China's greatest emperors to retreat."
-key_insight_ko: "안시성은 우수한 병력과 기술이 결연한 지도력을 가진 잘 방어된 진지에 대해 승리를 보장하지 않는다는 것을 보여줍니다. 양만춘 장군의 당 태종의 15만 대군에 대한 3개월 방어는 전략적 위치 선정, 사기, 지능적인 자원 관리가 압도적인 군사력을 극복할 수 있음을 증명했습니다. 이 전투는 동아시아 역사의 방향을 바꾸고 중국의 가장 위대한 황제 중 한 명을 후퇴시켰습니다."
+key_insight_en: "Ansi Fortress demonstrates that superior numbers and technology don't guarantee victory against a well-defended position with determined leadership. Commander Yang Manchun (a name from later Korean tradition; the defender's name is not recorded in contemporary sources)'s 3-month defense against Emperor Taizong's invading army proved that strategic positioning, morale, and intelligent resource management can overcome overwhelming force. This battle changed the course of East Asian history and forced one of China's greatest emperors to retreat."
+key_insight_ko: "안시성은 우수한 병력과 기술이 결연한 지도력을 가진 잘 방어된 진지에 대해 승리를 보장하지 않는다는 것을 보여줍니다. 양만춘 장군의 당 태종의 대군에 대한 2~3개월 방어는 전략적 위치 선정, 사기, 지능적인 자원 관리가 압도적인 군사력을 극복할 수 있음을 증명했습니다. 이 전투는 동아시아 역사의 방향을 바꾸고 중국의 가장 위대한 황제 중 한 명을 후퇴시켰습니다."
 
 # Modern Relevance
 modern_applications_en:
@@ -132,11 +132,11 @@ lessons_learned:
 
 # Ansi Fortress: The Impregnable Defense of Goguryeo
 
-Ansi Fortress (安市城) stands as one of the most legendary defensive victories in East Asian military history. In 645 CE, this Goguryeo fortress withstood a 3-month siege by Tang Emperor Taizong's massive invasion force, ultimately forcing the withdrawal of one of China's greatest military campaigns.
+Ansi Fortress (安市城) stands as one of the most legendary defensive victories in East Asian military history. In 645 CE, this Goguryeo fortress withstood a siege of roughly two to three months by Tang Emperor Taizong's massive invasion force, ultimately forcing the withdrawal of one of China's greatest military campaigns.
 
 ## Historical Context
 
-In 645 CE, Tang Emperor Taizong (Li Shimin) launched a massive invasion of Goguryeo with over 150,000 troops, intending to conquer the Korean kingdom and expand Tang's territory into the Korean Peninsula. The campaign targeted key Goguryeo fortresses in the Liaodong region, with Ansi Fortress becoming the decisive battleground.
+In 645 CE, Tang Emperor Taizong (Li Shimin) launched a massive invasion of Goguryeo with a very large army (sizes vary widely by source), intending to conquer the Korean kingdom and expand Tang's territory into the Korean Peninsula. The campaign targeted key Goguryeo fortresses in the Liaodong region, with Ansi Fortress becoming the decisive battleground.
 
 ## The Siege of Ansi Fortress (645 CE)
 
@@ -147,7 +147,7 @@ In 645 CE, Tang Emperor Taizong (Li Shimin) launched a massive invasion of Gogur
 
 ### The Attackers
 - **Commander**: Emperor Taizong of Tang (Li Shimin, 李世民)
-- **Forces**: 150,000+ elite Tang troops
+- **Forces**: A very large Tang army (estimates vary; 150,000 is usually cited for the Goguryeo-Malgal relief force)
 - **Siege Equipment**: Advanced siege towers, battering rams, catapults
 - **Objective**: Capture Ansi Fortress to open the route to Pyongyang
 
@@ -188,7 +188,7 @@ The fortress featured:
 - Storage facilities for long-term supplies
 
 ### 3. Military Leadership
-Commander Yang Manchun demonstrated:
+Commander Yang Manchun (a name from later Korean tradition; the defender's name is not recorded in contemporary sources) demonstrated:
 - Exceptional tactical skill in defending against superior numbers
 - High morale maintenance under extreme pressure
 - Intelligent use of nighttime operations
@@ -217,7 +217,7 @@ The siege demonstrates principles still relevant today:
 
 ### Leadership in Crisis
 Yang Manchun's defense exemplifies:
-- **Calm under pressure**: Maintaining discipline during 60+ days of assault
+- **Calm under pressure**: Maintaining discipline during two to three months of assault
 - **Adaptive tactics**: Responding to Tang siege innovations
 - **Morale maintenance**: Keeping troops motivated despite overwhelming odds
 - **Strategic thinking**: Understanding the broader context (winter, Tang logistics)

@@ -66,8 +66,8 @@ attribution:
     chief_architect_ko: "몽염 장군"
     architect_role_en: "Military commander who supervised the construction and connection of northern walls"
     architect_role_ko: "북쪽 성벽의 건설과 연결을 감독한 군사 지휘관"
-    workforce_en: "Estimated 300,000-500,000 workers (soldiers, peasants, prisoners)"
-    workforce_ko: "약 30만~50만 명의 노동자 (군인, 농민, 죄수)"
+    workforce_en: "Soldiers, peasants and prisoners (traditional estimates of several hundred thousand are not firmly documented)"
+    workforce_ko: "군인, 농민, 죄수 (수십만 명이라는 전통적 추정은 확실한 기록이 없음)"
 
   # Ming Dynasty Phase (1368-1644)
   - phase_en: "Ming Dynasty Reconstruction (1368-1644)"
@@ -97,8 +97,8 @@ defense_features:
     feature_ko: "중요 지역의 다층 성벽"
 
 # Key Insight (for Newsletter - Activity 2)
-key_insight_en: "The Great Wall's true strength wasn't the physical barrier, but the information network created by its beacon tower system - enabling communication across 750 km in just a few hours. This parallels modern cybersecurity, where early detection and rapid response matter more than perimeter defenses alone."
-key_insight_ko: "만리장성의 진정한 강점은 물리적 장벽이 아니라 봉화 시스템으로 만들어진 정보 네트워크였습니다. 단 몇 시간 만에 750km에 걸쳐 통신이 가능했습니다. 이는 경계 방어만으로는 충분하지 않고 조기 탐지와 빠른 대응이 더 중요한 현대 사이버 보안과 유사합니다."
+key_insight_en: "The Great Wall's true strength wasn't the physical barrier, but the information network created by its beacon tower system - enabling rapid relay of warnings over long distances (specific speeds are traditional claims, not firmly documented). This parallels modern cybersecurity, where early detection and rapid response matter more than perimeter defenses alone."
+key_insight_ko: "만리장성의 진정한 강점은 물리적 장벽이 아니라 봉화 시스템으로 만들어진 정보 네트워크였습니다. 먼 거리까지 경보를 빠르게 중계할 수 있었습니다(구체적 속도는 전승일 뿐 확실한 기록은 아닙니다). 이는 경계 방어만으로는 충분하지 않고 조기 탐지와 빠른 대응이 더 중요한 현대 사이버 보안과 유사합니다."
 
 # Modern Relevance
 modern_applications_en:

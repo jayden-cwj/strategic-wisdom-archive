@@ -62,8 +62,8 @@ historical_applications:
     commander_ko: "이순신 장군 (판옥선 단 13척)"
     threat_en: "Japanese fleet of 133 warships (330+ vessels total)"
     threat_ko: "왜군 전선 133척 (총 330여 척)"
-    outcome_en: "Exploited the 11-knot reversing tidal currents of the narrow Myeongnyang Strait to destroy 31 enemy warships without losing a single ship"
-    outcome_ko: "울돌목의 좁은 수로와 역류하는 거센 조류를 활용해 단 1척의 손실도 없이 적선 31척을 격침하며 제해권 탈환"
+    outcome_en: "Exploited the strong tidal currents of the narrow Myeongnyang Strait; commonly cited results are about 31 Japanese ships destroyed and no Korean ship lost, though exact tallies vary"
+    outcome_ko: "울돌목의 좁은 수로와 역류하는 거센 조류를 활용해 통설로는 조선 함선 손실 없이 적선 약 31척을 격침(정확한 집계는 자료마다 다름)하며 제해권 탈환"
     strategic_notes_en: "A pinnacle of hydrodynamic intelligence, choke-point geometry, and calm crisis leadership"
     strategic_notes_ko: "지형·조류 데이터, 좁은 해협 병목 전술, 그리고 흔들리지 않는 리더십이 10배의 전력 차를 극복한 사례"
 

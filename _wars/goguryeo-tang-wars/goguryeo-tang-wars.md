@@ -55,8 +55,8 @@ defensive_structures:
   - name_en: "Ansi Fortress"
     name_ko: "안시성"
     url: "/fortifications/ansi-fortress/"
-    role_en: "Key stronghold that withstood 3-month siege by Emperor Taizong (645 CE), forcing Tang retreat and saving Goguryeo from early defeat"
-    role_ko: "당 태종의 3개월 포위전을 견뎌내 당나라 철수를 강제하고 고구려를 조기 패배에서 구한 핵심 거점 (645년)"
+    role_en: "Key stronghold that withstood a siege of roughly 2–3 months by Emperor Taizong (645 CE), forcing Tang retreat and saving Goguryeo from early defeat"
+    role_ko: "당 태종의 약 2~3개월의 포위전을 견뎌내 당나라 철수를 강제하고 고구려를 조기 패배에서 구한 핵심 거점 (645년)"
 
   - name_en: "Bisa Fortress (Great Black Mountain Fortress)"
     name_ko: "비사성 (대흑산성)"
@@ -105,8 +105,8 @@ major_battles:
     date: "645 CE"
     location_en: "Ansi Fortress, Liaodong Peninsula"
     location_ko: "요동반도 안시성"
-    result_en: "Goguryeo victory - Tang forces withdrew after 60+ days"
-    result_ko: "고구려 승리 - 60일 이상 후 당군 철수"
+    result_en: "Goguryeo victory - Tang forces withdrew after about two to three months"
+    result_ko: "고구려 승리 - 약 2~3개월 후 당군 철수"
     significance_en: "Decisive victory that saved Goguryeo from conquest; Emperor Taizong's only major military failure"
     significance_ko: "고구려를 정복으로부터 구한 결정적 승리; 태종의 유일한 주요 군사 실패"
 

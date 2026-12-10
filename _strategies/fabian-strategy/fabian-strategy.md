@@ -68,7 +68,7 @@ historical_applications:
     period_ko: "1812년: 나폴레옹의 러시아 원정"
     commander_en: "Field Marshal Mikhail Kutuzov & Barclay de Tolly"
     commander_ko: "미하일 쿠투조프 원수 및 바르클라이 드 톨리"
-    threat_en: "Napoleon's 600,000-strong Grande Armée"
+    threat_en: "Napoleon's Grande Armée (estimates range from nearly half a million to about 614,000)"
     threat_ko: "나폴레옹의 60만 대륙군"
     outcome_en: "Trading space for time and denying supplies destroyed Napoleon's army during the winter retreat"
     outcome_ko: "공간을 내주고 시간을 얻으며 보급을 차단해 나폴레옹 대군을 궤멸시킴"

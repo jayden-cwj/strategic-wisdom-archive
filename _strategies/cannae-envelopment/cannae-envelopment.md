@@ -48,7 +48,7 @@ historical_applications:
     commander_ko: "한니발 바르카 (다민족 혼성군 약 50,000명)"
     threat_en: "Roman Consuls Varro & Paullus (~86,000 Roman & allied infantry)"
     threat_ko: "바로와 파울루스 집정관의 로마 대군 (약 86,000명)"
-    outcome_en: "Complete encirclement of a force nearly twice Hannibal's size; Rome lost ~50,000–70,000 men in a single day"
+    outcome_en: "Complete encirclement of a force nearly twice Hannibal's size; ancient sources report roughly 50,000–70,000 Roman dead in a single day (modern estimates are lower)"
     outcome_ko: "거의 두 배에 달하는 로마 대군을 하루 만에 완전 포위 섬멸 (로마군 5만–7만 손실)"
     strategic_notes_en: "Proved that numerical mass without flank security and adaptability turns an army's own momentum into a death trap"
     strategic_notes_ko: "측면 보호와 유연성 없는 거대 병력은 오히려 자기 자신의 추진력에 의해 함정에 갇힌다는 사실을 입증"

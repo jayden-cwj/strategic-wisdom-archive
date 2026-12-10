@@ -51,7 +51,7 @@ history:
   architect_ko: "정약용 (다산)"
   commissioned_by_en: "King Jeongjo"
   commissioned_by_ko: "정조 대왕"
-  construction_duration: "34 months"
+  construction_duration: "About 2.5 years (February 1794 – September 1796)"
   unesco_status: "UNESCO World Heritage Site (1997)"
 
 # Historical Applications (When and How This Strategy Was Used)
@@ -69,16 +69,16 @@ historical_applications:
     strategic_notes_ko: "가시적인 군사력을 통한 억제; 실제 포위전 불필요"
 
   # Korean War Period
-  - period_en: "1950-1951: Korean War Defense"
-    period_ko: "1950-1951년: 한국전쟁 방어"
+  - period_en: "1950-1953: Korean War Damage"
+    period_ko: "1950-1953년: 한국전쟁 피해"
     commander_en: "ROK Army forces & UN Command"
     commander_ko: "국군 부대 및 유엔군 사령부"
     threat_en: "North Korean People's Army and Chinese People's Volunteer Army"
     threat_ko: "북한 인민군과 중국 인민지원군"
-    outcome_en: "Fortress structures suffered damage but defensive positions provided tactical advantages during Battle of Suwon"
-    outcome_ko: "요새 구조물은 피해를 입었지만 수원 전투 중 방어 위치가 전술적 이점 제공"
-    strategic_notes_en: "18th-century fortifications adapted for 20th-century warfare; elevated positions used for artillery and observation"
-    strategic_notes_ko: "18세기 요새를 20세기 전쟁에 적용; 포병 및 관측을 위해 고지대 활용"
+    outcome_en: "Many structures were damaged in the Korean War; the south gate (Paldalmun) was destroyed and restored in 1975 using the Uigwe records"
+    outcome_ko: "한국전쟁 중 많은 구조물이 파손되었고 팔달문은 파괴되었다가 1975년 의궤를 바탕으로 복원됨"
+    strategic_notes_en: "The detailed Uigwe construction records made later restoration possible"
+    strategic_notes_ko: "상세한 건설 기록인 의궤 덕분에 훼손 후에도 복원이 가능했음"
 
   # Modern Heritage Defense
   - period_en: "1975-Present: Cultural Heritage Protection"
@@ -167,8 +167,8 @@ lessons_learned:
 
 # Technological Innovations
 innovations:
-  - innovation_en: "Geojunggi (crane/pulley) - reduced labor by 40%"
-    innovation_ko: "거중기 (기중기) - 노동력 40% 절감"
+  - innovation_en: "Geojunggi (crane/pulley) - credited with reducing labor and time"
+    innovation_ko: "거중기 (기중기) - 노동력과 공사 시간 절감에 기여"
   - innovation_en: "Hwaseong Seong-yeok Uigwe - first detailed construction manual"
     innovation_ko: "화성성역의궤 - 최초의 상세한 건설 설명서"
   - innovation_en: "Hybrid fortress design (Chinese + Japanese + European elements)"
@@ -197,7 +197,7 @@ This binary-like signal system enabled rapid escalation protocols across the mil
 
 ### 2. Resource Efficiency: Scientific Construction
 
-The Geojunggi (pulley crane) invented for Hwaseong's construction demonstrated how technological innovation could reduce costs while accelerating timelines. The entire fortress was built in just 34 months - remarkably fast for such an extensive structure.
+The Geojunggi (pulley crane) invented for Hwaseong's construction demonstrated how technological innovation could reduce costs while accelerating timelines. The entire fortress was built in under three years (February 1794 – September 1796) - remarkably fast for such an extensive structure.
 
 ### 3. Documentation Culture: The Uigwe Tradition
 

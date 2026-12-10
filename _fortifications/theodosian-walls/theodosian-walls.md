@@ -21,14 +21,14 @@ special_attributes:
     label_en: "UNESCO World Heritage Site (1985)"
     label_ko: "유네스코 세계문화유산 (1985)"
   - tag: "impregnable-defense"
-    label_en: "Unbreached for Over 1,000 Years"
-    label_ko: "1,000년 이상 난공불락의 기록"
+    label_en: "Land Walls Held Until 1453"
+    label_ko: "1453년까지 버틴 육상 성벽"
   - tag: "strategic-depth"
     label_en: "Triple-Layered Concentric Defense"
     label_ko: "3중 계단식 종심 방어 구조"
   - tag: "legendary-siege"
-    label_en: "Survived 20+ Major Sieges Until 1453"
-    label_ko: "1453년까지 20회 이상의 대포위전 격퇴"
+    label_en: "Withstood Repeated Sieges Until 1453"
+    label_ko: "1453년까지 거듭된 포위전을 견딤"
 
 metrics:
   deterrence_level: 98
@@ -45,7 +45,7 @@ history:
   primary_builders_ko: "동로마(비잔틴) 제국"
   construction_duration_en: "Main wall built 408–413 CE; outer wall added 447 CE in just 60 days after an earthquake"
   construction_duration_ko: "주성벽 408–413년 건설; 447년 지진 후 단 60일 만에 외성벽 증축"
-  total_length: "6.5 km land walls + 15.5 km sea walls (22 km total)"
+  total_length: "About 5.7 km of land walls (sea walls not measured here)"
 
 attribution:
   - phase_en: "Original Land Wall Construction (408–413 CE)"
@@ -56,8 +56,8 @@ attribution:
     commissioner_role_ko: "외침으로부터 제국 수도를 영구히 보호하기 위해 방어선 확장 추진"
     chief_architect_en: "Anthemius & Imperial Byzantine Engineers"
     chief_architect_ko: "안테미우스 및 비잔틴 제국 공병대"
-    architect_role_en: "Designed earthquake-resistant alternating brick-and-limestone masonry with 96 projecting towers"
-    architect_role_ko: "지진에 강한 벽돌·석회암 교차 적층 공법과 96개의 돌출 망루 설계"
+    architect_role_en: "Designed earthquake-resistant alternating brick-and-limestone masonry with projecting towers (the inner wall is usually credited with 96)"
+    architect_role_ko: "지진에 강한 벽돌·석회암 교차 적층 공법과 돌출 망루 설계 (내성벽은 보통 96개로 알려짐)"
     workforce_en: "Organized citizen guilds (Circus Factions) and imperial labor corps"
     workforce_ko: "수도 시민 길드 및 제국 공병대"
 
@@ -88,8 +88,8 @@ famous_siege:
 defense_features:
   - feature_en: "20-meter-wide, 7-meter-deep floodable moat with low breastwork wall"
     feature_ko: "폭 20m, 깊이 7m의 침수 가능 해자와 전면 흉벽"
-  - feature_en: "Outer wall (8.5 m high) with 96 towers positioned staggered relative to inner towers"
-    feature_ko: "내성벽 망루와 엇갈리게 배치된 96개 탑을 갖춘 높이 8.5m의 외성벽"
+  - feature_en: "Outer wall (about 8.5 m high) with towers positioned staggered relative to the inner towers"
+    feature_ko: "내성벽 망루와 엇갈리게 배치된 탑을 갖춘 높이 약 8.5m의 외성벽"
   - feature_en: "Massive inner wall (12 m high, 5 m thick) with 20-meter towers commanding clear fields of fire over the outer wall"
     feature_ko: "외성벽 너머까지 동시 사격이 가능한 높이 12m, 두께 5m의 내성벽과 20m 높이의 주망루"
   - feature_en: "Golden Horn sea chain preventing enemy fleets from flanking the northern maritime walls"

@@ -53,18 +53,18 @@ attribution:
     commissioner_role_ko: "왜군이 점령한 한양을 압박하고 적 주력을 유리한 고지로 유인하기 위해 덕양산 거점 선정"
     chief_architect_en: "General Kwon Yul & Military Engineers (including Byeon Yi-jung)"
     chief_architect_ko: "권율 장군 및 화차 제작자 변이중"
-    architect_role_en: "Reinforced earthen ramparts with layered wooden palisades and integrated 40 newly built Hwacha multiple-rocket launchers"
-    architect_role_ko: "토성 위 이중 목책을 세우고 변이중이 제작한 화차 40여 대와 화포를 고지 방어에 통합 배치"
+    architect_role_en: "Reinforced earthen ramparts with layered wooden palisades and integrated Hwacha multiple-rocket launchers built by Byeon I-jung"
+    architect_role_ko: "토성 위 이중 목책을 세우고 변이중이 제작한 화차와 화포를 고지 방어에 통합 배치"
     workforce_en: "2,300 soldiers, Buddhist monk troops led by Cheoyeong, and local civilians"
     workforce_ko: "관군·의병·처영 스님의 승병 및 지역 백성 2,300여 명"
 
 famous_siege:
   year: 1593
-  duration_en: "1 intense day (February 12, 1593 — 9 consecutive mass assaults)"
+  duration_en: "1 intense day (12 February 1593 by the lunar-based Korean account; some sources give 14 March — 9 consecutive mass assaults)"
   duration_ko: "1593년 2월 12일 (새벽부터 해 질 녘까지 9차례 파상 공세)"
   defender_en: "General Kwon Yul (~2,300 soldiers, monks, and civilians)"
   defender_ko: "권율 장군 휘하 약 2,300명 (관군·승병·민간인)"
-  attacker_en: "Ukita Hideie, Ishida Mitsunari, Kato Kiyomasa (~30,000 Japanese troops)"
+  attacker_en: "Ukita Hideie, Ishida Mitsunari and other commanders (~30,000 Japanese troops; the commander list varies by source)"
   attacker_ko: "우키타 히데이에, 이시다 미쓰나리 등 왜군 정예 약 30,000명"
   outcome_en: "Decisive Joseon victory — Japanese forces suffered heavy casualties including wounded commander Ukita and withdrew toward Seoul"
   outcome_ko: "조선군 대승 — 총대장 우키타 부상 등 막대한 손실을 입은 왜군이 철수하며 한양 수복의 계기 마련"

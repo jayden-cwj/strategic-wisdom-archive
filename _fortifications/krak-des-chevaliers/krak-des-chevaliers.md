@@ -62,8 +62,8 @@ famous_siege:
   year: 1271
   duration_en: "36 days (March 3 – April 8, 1271)"
   duration_ko: "36일간 (1271년 3월 3일 – 4월 8일)"
-  defender_en: "Reduced Hospitaller garrison (~200 knights and soldiers, far below 2,000 capacity)"
-  defender_ko: "병력이 크게 줄어든 구호기사단 수비대 (약 200명, 정원 2,000명 대비 극소수)"
+  defender_en: "Reduced Hospitaller garrison (estimates are low, on the order of a few hundred, far below the roughly 2,000 peak capacity)"
+  defender_ko: "병력이 크게 줄어든 구호기사단 수비대 (추정치는 수백 명 수준, 최대 수용 약 2,000명 대비 극소수)"
   attacker_en: "Mamluk Sultan Baibars with heavy trebuchets and sappers"
   attacker_ko: "맘루크 술탄 바이바르스 (대형 트레뷰셋 및 공병대)"
   outcome_en: "After breaching the outer wall, Baibars used a forged surrender letter to persuade the undermanned inner keep to capitulate peacefully"
@@ -72,8 +72,8 @@ famous_siege:
 defense_features:
   - feature_en: "Concentric double curtain walls where the inner fortress towers directly above the outer wall"
     feature_ko: "외성벽 바로 위로 내성이 우뚝 솟아 중첩 사격이 가능한 동심원 이중 성벽"
-  - feature_en: "Massive sloped stone talus (glacis) up to 25 meters thick preventing undermining and deflecting projectiles"
-    feature_ko: "땅굴 굴착과 지진·투석기 충격을 막아내는 최대 두께 25m의 경사 보강 기단(탈루스)"
+  - feature_en: "Massive sloped stone talus (glacis) massive preventing undermining and deflecting projectiles"
+    feature_ko: "땅굴 굴착과 지진·투석기 충격을 막아내는 두꺼운 경사 보강 기단(탈루스)"
   - feature_en: "Curved, bent-entrance vaulted ramp designed to trap and expose any breaching cavalry"
     feature_ko: "침입 기병의 속도를 꺾고 사방에서 제압할 수 있는 굴곡형 아치 진입로"
   - feature_en: "External aqueduct feeding an interior moat-reservoir and vaulted storerooms holding 5 years of food"

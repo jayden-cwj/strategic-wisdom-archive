@@ -85,8 +85,8 @@ major_battles:
 casualties:
   - side_en: "Byzantine Empire"
     side_ko: "비잔틴 제국"
-    casualties_en: "~4,000 defenders killed; city captured and transformed into the Ottoman capital"
-    casualties_ko: "수비군 약 4,000명 전사; 수도 함락 및 오스만 제국 수도로 전환"
+    casualties_en: "roughly 4,000–4,500 killed on the defending side (estimates vary); city captured and transformed into the Ottoman capital"
+    casualties_ko: "수비 측 약 4,000~4,500명 전사(추정치 상이); 수도 함락 및 오스만 제국 수도로 전환"
   - side_en: "Ottoman Empire"
     side_ko: "오스만 제국"
     casualties_en: "Heavy assault losses across 53 days (estimated 10,000–20,000 casualties)"

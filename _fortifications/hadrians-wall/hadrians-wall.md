@@ -42,7 +42,7 @@ history:
   primary_builders_ko: "로마 제국 (제2·제6·제20군단)"
   construction_duration_en: "Approximately 6 years (122–128 CE)"
   construction_duration_ko: "약 6년 (122–128년)"
-  total_length: "117.5 km (73 Roman miles) from Wallsend to Bowness-on-Solway"
+  total_length: "About 117 km (73 modern miles, or 80 Roman miles) from Wallsend to Bowness-on-Solway"
 
 attribution:
   - phase_en: "Imperial Frontier Consolidation (122–128 CE)"
@@ -55,14 +55,14 @@ attribution:
     chief_architect_ko: "아울루스 플라토리우스 네포스 총독 및 로마 군단 공병대"
     architect_role_en: "Standardized modular construction of walls, milecastles every Roman mile, and two turrets between each"
     architect_role_ko: "1로마마일마다 마일캐슬과 그 사이 망루 2기를 배치하는 모듈형 국경 설계 표준화"
-    workforce_en: "Approximately 15,000 Roman legionaries"
-    workforce_ko: "약 15,000명의 로마 정규 군단병"
+    workforce_en: "Roman legionaries from the British garrison (no reliable headcount)"
+    workforce_ko: "브리타니아 주둔 로마 군단병 (신뢰할 만한 인원 기록 없음)"
 
 defense_features:
   - feature_en: "80 modular milecastles spaced every Roman mile with fortified gateways"
     feature_ko: "1로마마일 간격으로 배치된 80개의 관문형 소형 요새(마일캐슬)"
-  - feature_en: "160 observation turrets enabling continuous line-of-sight surveillance and signaling"
-    feature_ko: "상시 가시선 감시와 신호 중계를 담당한 160개의 관측 망루"
+  - feature_en: "About 156 observation turrets enabling continuous line-of-sight surveillance and signaling"
+    feature_ko: "상시 가시선 감시와 신호 중계를 담당한 약 156개의 관측 망루"
   - feature_en: "16 major garrison forts (such as Housesteads and Vindolanda) holding mobile cavalry and infantry reserves"
     feature_ko: "기동 기병과 보병 예비대를 수용한 16개 대형 주둔 요새 (하우스스테즈, 빈돌란다 등)"
   - feature_en: "The Vallum: a parallel southern earthwork ditch securing the military zone from rear disruption"
