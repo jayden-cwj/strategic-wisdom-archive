@@ -48,31 +48,31 @@ participants:
 defensive_structures:
   - name_en: "Cheonli Jangseong (Thousand Li Wall)"
     name_ko: "천리장성"
-    url: "/strategic-wisdom-archive/fortifications/cheonli-jangseong/"
+    url: "/fortifications/cheonli-jangseong/"
     role_en: "Primary defensive line connecting fortresses across 480-500 km, creating strategic depth that forced Tang to fight prolonged siege warfare"
     role_ko: "480-500km에 걸쳐 요새를 연결하는 주요 방어선으로, 당나라가 장기 포위전을 치르도록 강제하는 전략적 깊이 생성"
 
   - name_en: "Ansi Fortress"
     name_ko: "안시성"
-    url: "/strategic-wisdom-archive/fortifications/ansi-fortress/"
+    url: "/fortifications/ansi-fortress/"
     role_en: "Key stronghold that withstood 3-month siege by Emperor Taizong (645 CE), forcing Tang retreat and saving Goguryeo from early defeat"
     role_ko: "당 태종의 3개월 포위전을 견뎌내 당나라 철수를 강제하고 고구려를 조기 패배에서 구한 핵심 거점 (645년)"
 
   - name_en: "Bisa Fortress (Great Black Mountain Fortress)"
     name_ko: "비사성 (대흑산성)"
-    url: "/strategic-wisdom-archive/fortifications/bisa-fortress/"
+    url: "/fortifications/bisa-fortress/"
     role_en: "Impregnable mountain fortress with natural cliff defenses, controlling strategic routes and providing secure fallback position"
     role_ko: "자연 절벽 방어를 갖춘 난공불락의 산성으로, 전략적 경로를 통제하고 안전한 후퇴 위치 제공"
 
   - name_en: "Baekam Fortress"
     name_ko: "백암성"
-    url: "/strategic-wisdom-archive/fortifications/baekam-fortress/"
+    url: "/fortifications/baekam-fortress/"
     role_en: "Network node in Cheonli Jangseong system, serving as communication relay and mountain strongpoint"
     role_ko: "천리장성 시스템의 네트워크 노드로, 통신 중계 및 산악 거점 역할"
 
   - name_en: "Jeokri Fortress"
     name_ko: "적리성"
-    url: "/strategic-wisdom-archive/fortifications/jeokri-fortress/"
+    url: "/fortifications/jeokri-fortress/"
     role_en: "Forward outpost providing early warning of Tang movements, allowing Goguryeo forces to prepare and concentrate defenses"
     role_ko: "당나라 움직임에 대한 조기 경보를 제공하는 전방 초소로, 고구려군이 방어를 준비하고 집중할 수 있게 함"
 

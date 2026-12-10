@@ -3,49 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title_en | default: page.title | default: site.title }}</title>
+    <title>{{ page.title_en | default: page.title | default: site.title }} | {{ site.title }}</title>
+    <meta name="description" content="{{ page.summary_en | default: site.description | escape }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
     <header class="site-header">
         <div class="container">
-            <div class="header-content">
-                <h1><a href="{{ '/' | relative_url }}">
-                    <span class="lang-en-only">Strategic Wisdom Archive</span>
-                    <span class="lang-ko-only">전략적 지혜 아카이브</span>
-                </a></h1>
-                <button id="langToggle" class="lang-toggle" aria-label="Language Toggle">
-                    <span class="lang-option active" data-lang="en">EN</span>
-                    <span class="lang-separator">|</span>
-                    <span class="lang-option" data-lang="ko">KO</span>
-                </button>
+            <div class="header-top">
+                <a href="{{ '/' | relative_url }}" class="brand-link">
+                    <span class="brand-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 3L5 8.5V17.5C5 25.4 10.6 31.8 18 34C25.4 31.8 31 25.4 31 17.5V8.5L18 3Z" stroke="currentColor" stroke-width="2" fill="rgba(59,130,246,0.14)"/>
+                            <path d="M12 14H15V17H17V14H19V17H21V14H24V24H12V14Z" fill="currentColor" opacity="0.9"/>
+                            <path d="M16 24V20H20V24" fill="#0b1118"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-title lang-en-only">Strategic Wisdom Archive</span>
+                        <span class="brand-title lang-ko-only">전략적 지혜 아카이브</span>
+                        <span class="brand-tagline lang-en-only">Architecture of Defense &amp; Strategy</span>
+                        <span class="brand-tagline lang-ko-only">방어와 전략적 사고의 역사 아카이브</span>
+                    </span>
+                </a>
+
+                <div class="header-actions">
+                    <button id="langToggle" class="lang-toggle" aria-label="Language Toggle" type="button">
+                        <span class="lang-option active" data-lang="en">EN</span>
+                        <span class="lang-option" data-lang="ko">한국어</span>
+                    </button>
+                    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false" type="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
             </div>
-            <nav>
-                <a href="{{ '/' | relative_url }}">
+
+            <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+                <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}">
                     <span class="lang-en-only">Home</span>
                     <span class="lang-ko-only">홈</span>
                 </a>
-                <a href="{{ '/military-history/' | relative_url }}">
+                <a href="{{ '/military-history/' | relative_url }}" class="nav-link{% if page.url contains '/military-history' or page.url contains '/wars/' %} active{% endif %}">
                     <span class="lang-en-only">Military History</span>
                     <span class="lang-ko-only">군사 역사</span>
                 </a>
-                <a href="{{ '/fortifications/' | relative_url }}">
+                <a href="{{ '/fortifications/' | relative_url }}" class="nav-link{% if page.url contains '/fortifications' %} active{% endif %}">
                     <span class="lang-en-only">Defense Structures</span>
                     <span class="lang-ko-only">방어 구조</span>
                 </a>
-                <a href="{{ '/strategies/' | relative_url }}">
+                <a href="{{ '/strategies/' | relative_url }}" class="nav-link{% if page.url contains '/strategies' %} active{% endif %}">
                     <span class="lang-en-only">Strategies</span>
                     <span class="lang-ko-only">전략</span>
                 </a>
-                <a href="{{ '/simulator/' | relative_url }}">
+                <a href="{{ '/simulator/' | relative_url }}" class="nav-link{% if page.url contains '/simulator' %} active{% endif %}">
                     <span class="lang-en-only">Simulator</span>
                     <span class="lang-ko-only">시뮬레이터</span>
                 </a>
-                <a href="{{ '/map/' | relative_url }}">
-                    <span class="lang-en-only">Map</span>
-                    <span class="lang-ko-only">지도</span>
+                <a href="{{ '/map/' | relative_url }}" class="nav-link{% if page.url contains '/map' %} active{% endif %}">
+                    <span class="lang-en-only">Global Map</span>
+                    <span class="lang-ko-only">세계 지도</span>
                 </a>
-                <a href="{{ '/insights/' | relative_url }}">
+                <a href="{{ '/insights/' | relative_url }}" class="nav-link{% if page.url contains '/insights' %} active{% endif %}">
                     <span class="lang-en-only">Insights</span>
                     <span class="lang-ko-only">인사이트</span>
                 </a>
@@ -59,47 +82,100 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p class="lang-en-only">&copy; 2025 Strategic Wisdom Archive | Exploring the Logic of Defense, Protection, and Peace</p>
-            <p class="lang-ko-only">&copy; 2025 전략적 지혜 아카이브 | 방어, 보호, 평화의 논리 탐구</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="lang-en-only">Strategic Wisdom Archive</h3>
+                    <h3 class="lang-ko-only">전략적 지혜 아카이브</h3>
+                    <p class="footer-quote lang-en-only">&ldquo;The supreme art of war is to subdue the enemy without fighting.&rdquo; &mdash; Sun Tzu</p>
+                    <p class="footer-quote lang-ko-only">&ldquo;싸우지 않고 적을 굴복시키는 것이 최상의 병법이다.&rdquo; &mdash; 손자</p>
+                </div>
+                <div class="footer-links">
+                    <a href="{{ '/military-history/' | relative_url }}">
+                        <span class="lang-en-only">Wars &amp; Conflicts</span>
+                        <span class="lang-ko-only">전쟁 및 분쟁</span>
+                    </a>
+                    <a href="{{ '/fortifications/' | relative_url }}">
+                        <span class="lang-en-only">Defense Structures</span>
+                        <span class="lang-ko-only">방어 구조</span>
+                    </a>
+                    <a href="{{ '/strategies/' | relative_url }}">
+                        <span class="lang-en-only">Strategies</span>
+                        <span class="lang-ko-only">전략 시스템</span>
+                    </a>
+                    <a href="{{ '/simulator/' | relative_url }}">
+                        <span class="lang-en-only">Logic Simulator</span>
+                        <span class="lang-ko-only">논리 시뮬레이터</span>
+                    </a>
+                    <a href="{{ '/map/' | relative_url }}">
+                        <span class="lang-en-only">Global Map</span>
+                        <span class="lang-ko-only">세계 방어 지도</span>
+                    </a>
+                    <a href="{{ '/insights/' | relative_url }}">
+                        <span class="lang-en-only">Wisdom Chronicles</span>
+                        <span class="lang-ko-only">지혜 연대기</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="lang-en-only">&copy; 2026 Strategic Wisdom Archive &middot; Exploring the Logic of Defense, Protection, and Peace</p>
+                <p class="lang-ko-only">&copy; 2026 전략적 지혜 아카이브 &middot; 방어, 보호, 평화의 논리 탐구</p>
+            </div>
         </div>
     </footer>
 
     <script>
-        // Language Toggle Functionality
         (function() {
-            // Set initial language from localStorage or default to 'en'
-            const savedLang = localStorage.getItem('language') || 'en';
+            const browserLang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+            const savedLang = localStorage.getItem('language') || browserLang;
             document.body.setAttribute('data-lang', savedLang);
+            document.documentElement.setAttribute('lang', savedLang);
+
+            function syncLocalizedOptions(lang) {
+                document.querySelectorAll('option[data-en][data-ko]').forEach(function(opt) {
+                    opt.textContent = lang === 'ko' ? opt.dataset.ko : opt.dataset.en;
+                });
+                document.querySelectorAll('input[data-placeholder-en][data-placeholder-ko]').forEach(function(inp) {
+                    inp.placeholder = lang === 'ko' ? inp.dataset.placeholderKo : inp.dataset.placeholderEn;
+                });
+            }
 
             document.addEventListener('DOMContentLoaded', function() {
                 const langToggle = document.getElementById('langToggle');
-                if (!langToggle) return; // Exit if button doesn't exist
-
                 const langOptions = document.querySelectorAll('.lang-option');
+                const mobileToggle = document.getElementById('mobileMenuToggle');
+                const siteNav = document.getElementById('siteNav');
 
-                // Update button state based on current language
-                function updateButtonState(lang) {
-                    langOptions.forEach(option => {
-                        if (option.dataset.lang === lang) {
-                            option.classList.add('active');
-                        } else {
-                            option.classList.remove('active');
+                function applyLanguage(lang) {
+                    document.body.setAttribute('data-lang', lang);
+                    document.documentElement.setAttribute('lang', lang);
+                    localStorage.setItem('language', lang);
+                    langOptions.forEach(function(option) {
+                        option.classList.toggle('active', option.dataset.lang === lang);
+                    });
+                    syncLocalizedOptions(lang);
+                    document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
+                }
+
+                applyLanguage(savedLang);
+
+                if (langToggle) {
+                    langToggle.addEventListener('click', function(e) {
+                        const clickedOpt = e.target.closest('.lang-option');
+                        const currentLang = document.body.getAttribute('data-lang') || 'ko';
+                        const newLang = clickedOpt ? clickedOpt.dataset.lang : (currentLang === 'en' ? 'ko' : 'en');
+                        if (newLang !== currentLang || !clickedOpt) {
+                            applyLanguage(newLang);
                         }
                     });
                 }
 
-                // Set initial button state
-                updateButtonState(savedLang);
-
-                // Toggle language on click
-                langToggle.addEventListener('click', function() {
-                    const currentLang = document.body.getAttribute('data-lang') || 'en';
-                    const newLang = currentLang === 'en' ? 'ko' : 'en';
-
-                    document.body.setAttribute('data-lang', newLang);
-                    localStorage.setItem('language', newLang);
-                    updateButtonState(newLang);
-                });
+                if (mobileToggle && siteNav) {
+                    mobileToggle.addEventListener('click', function() {
+                        const isOpen = siteNav.classList.toggle('open');
+                        mobileToggle.classList.toggle('open', isOpen);
+                        mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    });
+                }
             });
         })();
     </script>

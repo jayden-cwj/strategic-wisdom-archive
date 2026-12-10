@@ -5,30 +5,28 @@ title_ko: "지혜 연대기"
 permalink: /insights/
 ---
 
-<div class="insights-page">
-    <div class="page-header">
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <div class="page-eyebrow">
+            <span class="lang-en-only">📖 Bilingual Strategic Essays</span>
+            <span class="lang-ko-only">📖 이중 언어 전략 칼럼</span>
+        </div>
         <h1 class="lang-en-only">Wisdom Chronicles</h1>
         <h1 class="lang-ko-only">지혜 연대기</h1>
-        <p class="page-description lang-en-only">
-            Monthly bilingual insights connecting historical defensive strategies to modern challenges.
-            Each post analyzes a specific system and extracts timeless principles for leadership, innovation, and peace.
+        <p class="lang-en-only">
+            Connecting historical defensive architectures to modern challenges in leadership, cybersecurity, organizational resilience, and peace.
         </p>
-        <p class="page-description lang-ko-only">
-            역사적 방어 전략을 현대적 도전과 연결하는 월간 이중 언어 통찰력.
-            각 게시물은 특정 시스템을 분석하고 리더십, 혁신, 평화를 위한 시대를 초월한 원칙을 추출합니다.
+        <p class="lang-ko-only">
+            역사적 방어 시스템에서 추출한 시대를 초월한 원칙을 현대의 리더십, 사이버 보안, 조직 회복력, 평화의 과제로 연결합니다.
         </p>
     </div>
+</section>
 
+<div class="insights-page container">
     <div class="insights-grid">
         {% assign sorted_insights = site.insights | sort: 'date' | reverse %}
         {% for insight in sorted_insights %}
         <article class="insight-card">
-            {% if insight.featured_image %}
-            <div class="card-image">
-                <img src="{{ insight.featured_image | relative_url }}" alt="{{ insight.title_en }}">
-            </div>
-            {% endif %}
-
             <div class="card-content">
                 <div class="card-meta">
                     <time datetime="{{ insight.date | date_to_xmlschema }}">
@@ -39,7 +37,7 @@ permalink: /insights/
                     {% endif %}
                 </div>
 
-                <h2 class="card-title">
+                <h2 class="insight-card-title">
                     <a href="{{ insight.url | relative_url }}">
                         <span class="lang-en-only">{{ insight.title_en }}</span>
                         <span class="lang-ko-only">{{ insight.title_ko }}</span>
@@ -47,24 +45,24 @@ permalink: /insights/
                 </h2>
 
                 {% if insight.subtitle_en %}
-                <p class="card-subtitle lang-en-only">{{ insight.subtitle_en }}</p>
-                <p class="card-subtitle lang-ko-only">{{ insight.subtitle_ko }}</p>
+                <p class="insight-card-subtitle lang-en-only">{{ insight.subtitle_en }}</p>
+                <p class="insight-card-subtitle lang-ko-only">{{ insight.subtitle_ko }}</p>
                 {% endif %}
 
-                <p class="card-summary lang-en-only">{{ insight.summary_en }}</p>
-                <p class="card-summary lang-ko-only">{{ insight.summary_ko }}</p>
+                <p class="insight-card-summary lang-en-only">{{ insight.summary_en }}</p>
+                <p class="insight-card-summary lang-ko-only">{{ insight.summary_ko }}</p>
 
                 {% if insight.tags %}
                 <div class="card-tags">
-                    {% for tag in insight.tags limit:3 %}
-                    <span class="tag">{{ tag }}</span>
+                    {% for tag in insight.tags limit:4 %}
+                    <span class="tag">#{{ tag }}</span>
                     {% endfor %}
                 </div>
                 {% endif %}
 
                 <a href="{{ insight.url | relative_url }}" class="read-more">
-                    <span class="lang-en-only">Read More →</span>
-                    <span class="lang-ko-only">더 읽기 →</span>
+                    <span class="lang-en-only">Read Essay &rarr;</span>
+                    <span class="lang-ko-only">칼럼 읽기 &rarr;</span>
                 </a>
             </div>
         </article>
@@ -72,8 +70,8 @@ permalink: /insights/
 
         {% if site.insights.size == 0 %}
         <div class="empty-state">
-            <p class="lang-en-only">No insights published yet. Check back soon for the first post!</p>
-            <p class="lang-ko-only">아직 게시된 인사이트가 없습니다. 첫 번째 게시물을 곧 확인하세요!</p>
+            <p class="lang-en-only">No insights published yet.</p>
+            <p class="lang-ko-only">아직 게시된 인사이트가 없습니다.</p>
         </div>
         {% endif %}
     </div>
@@ -81,153 +79,94 @@ permalink: /insights/
 
 <style>
 .insights-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-.page-header {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.page-header h1 {
-    font-size: 2.5rem;
-    color: #2c3e50;
-    margin-bottom: 1rem;
-}
-
-.page-description {
-    font-size: 1.1rem;
-    color: #7f8c8d;
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
+    padding-bottom: 3.5rem;
 }
 
 .insights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
 }
 
 .insight-card {
-    background: white;
-    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent-gold);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .insight-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 24px rgba(52, 152, 219, 0.2);
-}
-
-.card-image {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-}
-
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 1.5rem;
+    transform: translateY(-6px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-md);
 }
 
 .card-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-    color: #95a5a6;
+    margin-bottom: 0.9rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
 }
 
-.category-badge {
-    background: #3498db;
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.card-title {
+.insight-card-title {
     margin-bottom: 0.5rem;
+    line-height: 1.35;
 }
 
-.card-title a {
-    color: #2c3e50;
+.insight-card-title a {
+    color: var(--text-primary);
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: 1.32rem;
     font-weight: 700;
 }
 
-.card-title a:hover {
-    color: #3498db;
+.insight-card-title a:hover {
+    color: var(--accent-blue-light);
 }
 
-.card-subtitle {
-    font-size: 1rem;
-    color: #7f8c8d;
-    font-style: italic;
+.insight-card-subtitle {
+    font-size: 0.92rem;
+    color: var(--accent-gold);
     margin-bottom: 0.75rem;
 }
 
-.card-summary {
-    color: #34495e;
-    line-height: 1.6;
-    margin-bottom: 1rem;
+.insight-card-summary {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.15rem;
+    flex: 1;
 }
 
 .card-tags {
-    margin-bottom: 1rem;
-}
-
-.card-tags .tag {
-    display: inline-block;
-    background: #ecf0f1;
-    color: #34495e;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.15rem;
 }
 
 .read-more {
-    color: #3498db;
+    color: var(--accent-blue-light);
     text-decoration: none;
     font-weight: 600;
-    display: inline-block;
-    transition: transform 0.2s ease;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
 }
 
 .read-more:hover {
-    transform: translateX(5px);
-}
-
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 4rem 2rem;
-    color: #95a5a6;
-    font-size: 1.1rem;
+    transform: translateX(4px);
 }
 
 @media (max-width: 768px) {
     .insights-grid {
         grid-template-columns: 1fr;
-    }
-
-    .page-header h1 {
-        font-size: 2rem;
     }
 }
 </style>

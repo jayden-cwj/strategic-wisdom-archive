@@ -1,100 +1,120 @@
 ---
 layout: default
 ---
-<article class="insight-detail container">
-    <header class="insight-header">
-        <div class="insight-meta">
-            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-            {% if page.category %}
-            <span class="category">{{ page.category }}</span>
+<div class="detail-shell container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}"><span class="lang-en-only">Home</span><span class="lang-ko-only">홈</span></a>
+        <span class="sep">/</span>
+        <a href="{{ '/insights/' | relative_url }}"><span class="lang-en-only">Insights</span><span class="lang-ko-only">인사이트</span></a>
+        <span class="sep">/</span>
+        <span class="current lang-en-only">{{ page.title_en }}</span>
+        <span class="current lang-ko-only">{{ page.title_ko }}</span>
+    </nav>
+
+    <article class="insight-detail">
+        <header class="insight-header">
+            <div class="insight-meta">
+                {% if page.date %}
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+                {% endif %}
+                {% if page.category %}
+                <span class="category">{{ page.category }}</span>
+                {% endif %}
+            </div>
+            <h1 class="title-en lang-en-only">{{ page.title_en }}</h1>
+            <h1 class="title-ko lang-ko-only">{{ page.title_ko }}</h1>
+
+            {% if page.subtitle_en %}
+            <p class="subtitle lang-en-only">{{ page.subtitle_en }}</p>
+            <p class="subtitle lang-ko-only">{{ page.subtitle_ko }}</p>
             {% endif %}
+
+            {% if page.author_en %}
+            <div class="author-info">
+                <span class="lang-en-only">By {{ page.author_en }}</span>
+                <span class="lang-ko-only">작성: {{ page.author_ko }}</span>
+            </div>
+            {% endif %}
+        </header>
+
+        {% if page.summary_en %}
+        <div class="insight-summary">
+            <p class="lang-en-only">{{ page.summary_en }}</p>
+            <p class="lang-ko-only">{{ page.summary_ko }}</p>
         </div>
-        <h1 class="title-en lang-en-only">{{ page.title_en }}</h1>
-        <h1 class="title-ko lang-ko-only">{{ page.title_ko }}</h1>
-
-        {% if page.subtitle_en %}
-        <p class="subtitle lang-en-only">{{ page.subtitle_en }}</p>
-        <p class="subtitle lang-ko-only">{{ page.subtitle_ko }}</p>
         {% endif %}
 
-        {% if page.author_en %}
-        <div class="author-info">
-            <span class="lang-en-only">By {{ page.author_en }}</span>
-            <span class="lang-ko-only">작성: {{ page.author_ko }}</span>
+        <div class="insight-content">
+            {{ content }}
         </div>
-        {% endif %}
-    </header>
 
-    <!-- Featured Image -->
-    {% if page.featured_image %}
-    <div class="featured-image">
-        <img src="{{ page.featured_image | relative_url }}" alt="{{ page.title_en }}">
-        {% if page.image_caption_en %}
-        <figcaption class="lang-en-only">{{ page.image_caption_en }}</figcaption>
-        <figcaption class="lang-ko-only">{{ page.image_caption_ko }}</figcaption>
-        {% endif %}
-    </div>
-    {% endif %}
-
-    <!-- Summary/Abstract -->
-    {% if page.summary_en %}
-    <div class="insight-summary">
-        <p class="lang-en-only">{{ page.summary_en }}</p>
-        <p class="lang-ko-only">{{ page.summary_ko }}</p>
-    </div>
-    {% endif %}
-
-    <!-- Related Items -->
-    {% if page.related_fortifications or page.related_strategies %}
-    <aside class="related-items">
-        <h3 class="lang-en-only">Related Topics</h3>
-        <h3 class="lang-ko-only">관련 주제</h3>
-        <div class="related-grid">
-            {% if page.related_fortifications %}
-                {% for fort_id in page.related_fortifications %}
-                    {% for fort in site.fortifications %}
-                        {% if fort.id == fort_id %}
-                        <a href="{{ fort.url | relative_url }}" class="related-card">
-                            <span class="related-type lang-en-only">Fortification</span>
-                            <span class="related-type lang-ko-only">방어 구조</span>
-                            <h4 class="lang-en-only">{{ fort.title_en }}</h4>
-                            <h4 class="lang-ko-only">{{ fort.title_ko }}</h4>
-                        </a>
-                        {% endif %}
-                    {% endfor %}
+        {% if page.modern_applications %}
+        <div class="info-section" style="margin-top: 2rem;">
+            <h3 class="lang-en-only">Modern Applications</h3>
+            <h3 class="lang-ko-only">현대적 적용</h3>
+            <table class="info-table">
+                {% for item in page.modern_applications %}
+                <tr>
+                    <th class="lang-en-only">{{ item.category_en }}</th>
+                    <th class="lang-ko-only">{{ item.category_ko }}</th>
+                    <td class="lang-en-only">{{ item.application_en }}</td>
+                    <td class="lang-ko-only">{{ item.application_ko }}</td>
+                </tr>
                 {% endfor %}
-            {% endif %}
-
-            {% if page.related_strategies %}
-                {% for strat_id in page.related_strategies %}
-                    {% for strat in site.strategies %}
-                        {% if strat.id == strat_id %}
-                        <a href="{{ strat.url | relative_url }}" class="related-card">
-                            <span class="related-type lang-en-only">Strategy</span>
-                            <span class="related-type lang-ko-only">전략</span>
-                            <h4 class="lang-en-only">{{ strat.title_en }}</h4>
-                            <h4 class="lang-ko-only">{{ strat.title_ko }}</h4>
-                        </a>
-                        {% endif %}
-                    {% endfor %}
-                {% endfor %}
-            {% endif %}
+            </table>
         </div>
-    </aside>
-    {% endif %}
+        {% endif %}
 
-    <!-- Tags -->
-    {% if page.tags %}
-    <div class="insight-tags">
-        <span class="lang-en-only">Tags:</span>
-        <span class="lang-ko-only">태그:</span>
-        {% for tag in page.tags %}
-        <span class="tag">{{ tag }}</span>
-        {% endfor %}
-    </div>
-    {% endif %}
+        {% if page.related_fortifications or page.related_strategies %}
+        <aside class="related-items">
+            <h3 class="lang-en-only">Related Archive Entries</h3>
+            <h3 class="lang-ko-only">관련 아카이브 항목</h3>
+            <div class="related-grid">
+                {% if page.related_fortifications %}
+                    {% for fort_id in page.related_fortifications %}
+                        {% for fort in site.fortifications %}
+                            {% if fort.slug == fort_id or fort.url contains fort_id %}
+                            <a href="{{ fort.url | relative_url }}" class="related-card">
+                                <span class="related-type lang-en-only">🏰 Fortification</span>
+                                <span class="related-type lang-ko-only">🏰 방어 구조</span>
+                                <h4 class="lang-en-only">{{ fort.title_en }}</h4>
+                                <h4 class="lang-ko-only">{{ fort.title_ko }}</h4>
+                            </a>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                {% endif %}
 
-    <div class="back-link">
-        <a href="{{ '/insights/' | relative_url }}">&larr; <span class="lang-en-only">All Insights</span><span class="lang-ko-only">모든 인사이트</span></a>
-    </div>
-</article>
+                {% if page.related_strategies %}
+                    {% for strat_id in page.related_strategies %}
+                        {% for strat in site.strategies %}
+                            {% if strat.slug == strat_id or strat.url contains strat_id %}
+                            <a href="{{ strat.url | relative_url }}" class="related-card">
+                                <span class="related-type lang-en-only">⚔️ Strategy</span>
+                                <span class="related-type lang-ko-only">⚔️ 전략</span>
+                                <h4 class="lang-en-only">{{ strat.title_en }}</h4>
+                                <h4 class="lang-ko-only">{{ strat.title_ko }}</h4>
+                            </a>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </aside>
+        {% endif %}
+
+        {% if page.tags %}
+        <div class="insight-tags">
+            <span class="lang-en-only">Tags:</span>
+            <span class="lang-ko-only">태그:</span>
+            {% for tag in page.tags %}
+            <span class="tag">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="{{ '/insights/' | relative_url }}">&larr; <span class="lang-en-only">All Insights</span><span class="lang-ko-only">모든 인사이트</span></a>
+        </div>
+    </article>
+</div>

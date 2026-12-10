@@ -5,87 +5,122 @@ title_ko: "전략 시스템"
 permalink: /strategies/
 ---
 
-<div class="dashboard container">
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <div class="page-eyebrow">
+            <span class="lang-en-only">⚔️ Doctrine &amp; Tactical Systems</span>
+            <span class="lang-ko-only">⚔️ 역사적 전략 및 전술 체계</span>
+        </div>
+        <h1 class="lang-en-only">Strategic Systems &amp; Defensive Doctrines</h1>
+        <h1 class="lang-ko-only">시대를 초월한 전략 시스템</h1>
+        <p class="lang-en-only">
+            Study timeless strategic frameworks — from Fabian attrition and Thermopylae choke-point defense to Admiral Yi's Crane Wing formation and alpine deterrence.
+        </p>
+        <p class="lang-ko-only">
+            파비우스 지연전과 테르모필레 협곡 방어부터 이순신 장군의 학익진 해전술, 알프스 무장 중립 교리까지 역사를 관통하는 전략 원리를 탐구하세요.
+        </p>
+    </div>
+</section>
 
+<div class="dashboard container">
     <div class="collection-filters">
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="strat-search"
+                   placeholder="Search strategies..."
+                   data-placeholder-en="Search strategies, commanders..."
+                   data-placeholder-ko="전략 이름, 지역 검색...">
+        </div>
+
         <div class="filter-group">
-            <label class="lang-en-only">Filter by Era:</label>
-            <label class="lang-ko-only">시대별 필터:</label>
+            <label for="era-filter" class="lang-en-only">Era:</label>
+            <label for="era-filter" class="lang-ko-only">시대:</label>
             <select id="era-filter" class="filter-select">
-                <option value="all" data-en="All Eras" data-ko="모든 시대">All Eras / 모든 시대</option>
-                <option value="ancient" data-en="Ancient (Before 500 CE)" data-ko="고대 (500년 이전)">Ancient / 고대</option>
-                <option value="medieval" data-en="Medieval (500-1500)" data-ko="중세 (500-1500)">Medieval / 중세</option>
-                <option value="modern" data-en="Modern (1500-1900)" data-ko="근대 (1500-1900)">Modern / 근대</option>
-                <option value="contemporary" data-en="Contemporary (1900-Present)" data-ko="현대 (1900-현재)">Contemporary / 현대</option>
-                <option value="scifi" data-en="Science Fiction" data-ko="공상 과학">Sci-Fi / SF</option>
-                <option value="fantasy" data-en="Fantasy" data-ko="판타지">Fantasy / 판타지</option>
+                <option value="all" data-en="All Eras" data-ko="모든 시대">All Eras</option>
+                <option value="ancient" data-en="Ancient (Before 500 CE)" data-ko="고대 (500년 이전)">Ancient</option>
+                <option value="medieval" data-en="Medieval (500-1500)" data-ko="중세 (500-1500년)">Medieval</option>
+                <option value="modern" data-en="Modern (1500-1900)" data-ko="근대 (1500-1900년)">Modern</option>
+                <option value="contemporary" data-en="Contemporary (1900-Present)" data-ko="현대 (1900년-현재)">Contemporary</option>
             </select>
         </div>
 
         <div class="filter-group">
-            <label class="lang-en-only">Sort by:</label>
-            <label class="lang-ko-only">정렬:</label>
+            <label for="sort-select" class="lang-en-only">Sort:</label>
+            <label for="sort-select" class="lang-ko-only">정렬:</label>
             <select id="sort-select" class="filter-select">
-                <option value="name-asc" data-en="Name (A-Z)" data-ko="이름 (가-하)">Name (A-Z) / 이름</option>
-                <option value="name-desc" data-en="Name (Z-A)" data-ko="이름 (하-가)">Name (Z-A) / 이름 역순</option>
-                <option value="year-asc" data-en="Year (Oldest First)" data-ko="연도 (오래된 순)">Year (Oldest) / 연도 (오래된 순)</option>
-                <option value="year-desc" data-en="Year (Newest First)" data-ko="연도 (최신 순)">Year (Newest) / 연도 (최신 순)</option>
-                <option value="innovation-desc" data-en="Innovation (High-Low)" data-ko="혁신 (높음-낮음)">Innovation / 혁신</option>
+                <option value="year-asc" data-en="Year (Oldest First)" data-ko="연도 (오래된 순)">Year (Oldest First)</option>
+                <option value="year-desc" data-en="Year (Newest First)" data-ko="연도 (최신 순)">Year (Newest First)</option>
+                <option value="innovation-desc" data-en="Innovation (High-Low)" data-ko="혁신 지수 (높은 순)">Innovation</option>
+                <option value="utility-desc" data-en="Strategic Utility (High-Low)" data-ko="전략적 효용성 (높은 순)">Strategic Utility</option>
+                <option value="name-asc" data-en="Name (A-Z)" data-ko="이름 (가나다순)">Name</option>
             </select>
         </div>
 
         <div class="results-count">
-            <span id="count-display" class="lang-en-only">Showing all items</span>
-            <span id="count-display-ko" class="lang-ko-only">모든 항목 표시</span>
+            <span id="count-display" class="lang-en-only">Showing all</span>
+            <span id="count-display-ko" class="lang-ko-only">전체 표시</span>
         </div>
     </div>
 
     <section class="collection-section">
         <div class="grid-container" id="strategies-grid">
-            {% for strat in site.strategies %}
+            {% assign sorted_strats = site.strategies | sort: 'year' %}
+            {% for strat in sorted_strats %}
             <a href="{{ strat.url | relative_url }}"
                class="item-card"
                data-era="{{ strat.era | default: 'modern' }}"
                data-year="{{ strat.year | default: 0 }}"
-               data-name-en="{{ strat.title_en | downcase }}"
-               data-name-ko="{{ strat.title_ko }}"
-               data-innovation="{{ strat.metrics.innovation_index | default: 0 }}">
-                <div class="card-image">
+               data-name-en="{{ strat.title_en | downcase | escape }}"
+               data-name-ko="{{ strat.title_ko | escape }}"
+               data-search="{{ strat.title_en | downcase | escape }} {{ strat.title_ko | escape }} {{ strat.region_en | downcase | escape }} {{ strat.region_ko | escape }} {{ strat.summary_en | downcase | escape }} {{ strat.summary_ko | escape }}"
+               data-innovation="{{ strat.metrics.innovation_index | default: 0 }}"
+               data-utility="{{ strat.metrics.strategic_utility | default: 0 }}">
+                <div class="card-visual">
                     {% if strat.thumbnail %}
-                    <img src="{{ strat.thumbnail | relative_url }}" alt="{{ strat.title_en }}">
-                    {% else %}
-                    <div class="placeholder-image strategy-placeholder">
-                        <span class="placeholder-icon">⚔️</span>
-                        <span class="placeholder-text lang-en-only">{{ strat.title_en }}</span>
-                        <span class="placeholder-text lang-ko-only">{{ strat.title_ko }}</span>
-                    </div>
+                    <img src="{{ strat.thumbnail | relative_url }}" alt="{{ strat.title_en }}"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     {% endif %}
+                    <div class="era-banner era-{{ strat.era | default: 'modern' }}" {% if strat.thumbnail %}style="display:none;"{% endif %}>
+                        <div class="era-banner-top">
+                            <span class="era-pill {{ strat.era | default: 'modern' }}">
+                                <span class="lang-en-only">{{ strat.era | default: 'modern' | capitalize }}</span>
+                                <span class="lang-ko-only">{% if strat.era == 'ancient' %}고대{% elsif strat.era == 'medieval' %}중세{% elsif strat.era == 'modern' %}근대{% elsif strat.era == 'contemporary' %}현대{% else %}{{ strat.era }}{% endif %}</span>
+                            </span>
+                            {% if strat.year %}
+                            <span class="year-pill">{% if strat.year < 0 %}{{ strat.year | abs }} BCE{% else %}{{ strat.year }} CE{% endif %}</span>
+                            {% endif %}
+                        </div>
+                        <div class="era-banner-center">
+                            <span class="banner-emblem" aria-hidden="true">⚔️</span>
+                            {% if strat.region_en %}
+                            <span class="banner-region">
+                                <span class="lang-en-only">{{ strat.region_en }}</span>
+                                <span class="lang-ko-only">{{ strat.region_ko }}</span>
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
                 <div class="card-content">
                     <h3 class="card-title-en lang-en-only">{{ strat.title_en }}</h3>
-                    <p class="card-title-ko lang-ko-only">{{ strat.title_ko }}</p>
+                    <h3 class="card-title-ko lang-ko-only">{{ strat.title_ko }}</h3>
                     <p class="card-summary lang-en-only">{{ strat.summary_en }}</p>
                     <p class="card-summary lang-ko-only">{{ strat.summary_ko }}</p>
                     {% if strat.metrics %}
                     <div class="card-metrics">
-                        <span class="metric-badge" title="Innovation">
-                            💡 {{ strat.metrics.innovation_index | default: "N/A" }}
-                        </span>
-                        <span class="metric-badge" title="Communication">
-                            📡 {{ strat.metrics.communication_efficiency | default: "N/A" }}
-                        </span>
+                        <span class="metric-badge" title="Innovation">💡 {{ strat.metrics.innovation_index | default: "-" }}</span>
+                        <span class="metric-badge" title="Communication">📡 {{ strat.metrics.communication_efficiency | default: "-" }}</span>
+                        <span class="metric-badge" title="Strategic Utility">⭐ {{ strat.metrics.strategic_utility | default: "-" }}</span>
                     </div>
                     {% endif %}
                 </div>
             </a>
             {% endfor %}
 
-            {% if site.strategies.size == 0 %}
-            <div class="empty-state">
-                <p class="lang-en-only">No strategies in the archive yet. Check back soon!</p>
-                <p class="lang-ko-only">아카이브에 아직 전략이 없습니다. 곧 다시 확인하세요!</p>
+            <div class="empty-state" id="stratEmptyState" style="display: none;">
+                <p class="lang-en-only">No strategies match your search or filter criteria.</p>
+                <p class="lang-ko-only">검색 또는 필터 조건에 맞는 전략이 없습니다.</p>
             </div>
-            {% endif %}
         </div>
     </section>
 </div>
@@ -93,172 +128,59 @@ permalink: /strategies/
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const grid = document.getElementById('strategies-grid');
+    const searchInput = document.getElementById('strat-search');
     const eraFilter = document.getElementById('era-filter');
     const sortSelect = document.getElementById('sort-select');
+    const emptyState = document.getElementById('stratEmptyState');
     const cards = Array.from(grid.querySelectorAll('.item-card'));
 
     function filterAndSort() {
+        const query = (searchInput.value || '').trim().toLowerCase();
         const selectedEra = eraFilter.value;
         const sortMethod = sortSelect.value;
+        const lang = document.body.getAttribute('data-lang') || 'en';
 
-        // Filter cards
-        let visibleCards = cards.filter(card => {
-            if (selectedEra === 'all') return true;
-            return card.dataset.era === selectedEra;
+        let visibleCards = cards.filter(function(card) {
+            const matchesEra = selectedEra === 'all' || card.dataset.era === selectedEra;
+            const matchesQuery = !query || (card.dataset.search || '').toLowerCase().includes(query);
+            return matchesEra && matchesQuery;
         });
 
-        // Sort cards
-        visibleCards.sort((a, b) => {
+        visibleCards.sort(function(a, b) {
             switch (sortMethod) {
                 case 'name-asc':
-                    return a.dataset.nameEn.localeCompare(b.dataset.nameEn);
-                case 'name-desc':
-                    return b.dataset.nameEn.localeCompare(a.dataset.nameEn);
+                    return lang === 'ko'
+                        ? a.dataset.nameKo.localeCompare(b.dataset.nameKo, 'ko')
+                        : a.dataset.nameEn.localeCompare(b.dataset.nameEn);
                 case 'year-asc':
-                    return parseInt(a.dataset.year) - parseInt(b.dataset.year);
+                    return parseInt(a.dataset.year, 10) - parseInt(b.dataset.year, 10);
                 case 'year-desc':
-                    return parseInt(b.dataset.year) - parseInt(a.dataset.year);
+                    return parseInt(b.dataset.year, 10) - parseInt(a.dataset.year, 10);
                 case 'innovation-desc':
-                    return parseInt(b.dataset.innovation) - parseInt(a.dataset.innovation);
+                    return parseInt(b.dataset.innovation, 10) - parseInt(a.dataset.innovation, 10);
+                case 'utility-desc':
+                    return parseInt(b.dataset.utility, 10) - parseInt(a.dataset.utility, 10);
                 default:
                     return 0;
             }
         });
 
-        // Hide all cards first
-        cards.forEach(card => card.style.display = 'none');
-
-        // Show and reorder visible cards
-        visibleCards.forEach((card, index) => {
+        cards.forEach(function(card) { card.style.display = 'none'; });
+        visibleCards.forEach(function(card, idx) {
             card.style.display = 'flex';
-            card.style.order = index;
+            card.style.order = idx;
         });
 
-        // Update count
-        const count = visibleCards.length;
-        document.getElementById('count-display').textContent = `Showing ${count} of ${cards.length} items`;
-        document.getElementById('count-display-ko').textContent = `${cards.length}개 중 ${count}개 항목 표시`;
+        emptyState.style.display = visibleCards.length === 0 ? 'block' : 'none';
+        document.getElementById('count-display').textContent = `${visibleCards.length} / ${cards.length} strategies`;
+        document.getElementById('count-display-ko').textContent = `총 ${cards.length}개 중 ${visibleCards.length}개 표시`;
     }
 
+    searchInput.addEventListener('input', filterAndSort);
     eraFilter.addEventListener('change', filterAndSort);
     sortSelect.addEventListener('change', filterAndSort);
+    document.addEventListener('languageChanged', filterAndSort);
 
-    // Initial filter
     filterAndSort();
 });
 </script>
-
-<style>
-.collection-filters {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-.filter-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.filter-group label {
-    font-weight: 600;
-    color: #2c3e50;
-}
-
-.filter-select {
-    padding: 0.5rem 1rem;
-    border: 2px solid #ecf0f1;
-    border-radius: 8px;
-    font-size: 1rem;
-    cursor: pointer;
-    background: white;
-    color: #2c3e50;
-    transition: border-color 0.3s ease;
-}
-
-.filter-select:hover {
-    border-color: #3498db;
-}
-
-.filter-select:focus {
-    outline: none;
-    border-color: #3498db;
-}
-
-.results-count {
-    margin-left: auto;
-    color: #7f8c8d;
-    font-size: 0.95rem;
-}
-
-.placeholder-image {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    color: white;
-    padding: 1rem;
-}
-
-.strategy-placeholder {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-}
-
-.placeholder-icon {
-    font-size: 4rem;
-    margin-bottom: 0.5rem;
-}
-
-.placeholder-text {
-    font-size: 1.2rem;
-    font-weight: 700;
-    text-align: center;
-}
-
-.card-metrics {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-}
-
-.metric-badge {
-    background: #ecf0f1;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #34495e;
-}
-
-@media (max-width: 768px) {
-    .collection-filters {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-group {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-select {
-        width: 100%;
-    }
-
-    .results-count {
-        margin-left: 0;
-        text-align: center;
-    }
-}
-</style>

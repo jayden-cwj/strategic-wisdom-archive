@@ -1,295 +1,464 @@
 ---
 layout: default
 ---
-<div class="fortification-detail container">
-    <div class="header-section">
-        <img src="{{ page.thumbnail | relative_url }}" alt="{{ page.title_en }}" class="main-thumbnail">
-        <div class="title-section">
-            <h1 class="title-en lang-en-only">{{ page.title_en }}</h1>
-            <h2 class="title-ko lang-ko-only">{{ page.title_ko }}</h2>
-            <p class="summary-en lang-en-only">{{ page.summary_en }}</p>
-            <p class="summary-ko lang-ko-only">{{ page.summary_ko }}</p>
-        </div>
-    </div>
+<div class="detail-shell container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}"><span class="lang-en-only">Home</span><span class="lang-ko-only">홈</span></a>
+        <span class="sep">/</span>
+        <a href="{{ '/fortifications/' | relative_url }}"><span class="lang-en-only">Defense Structures</span><span class="lang-ko-only">방어 구조</span></a>
+        <span class="sep">/</span>
+        <span class="current lang-en-only">{{ page.title_en }}</span>
+        <span class="current lang-ko-only">{{ page.title_ko }}</span>
+    </nav>
 
-    <!-- Special Attributes Tags -->
-    {% if page.special_attributes %}
-    <div class="special-attributes-section">
-        <h3 class="lang-en-only">Special Attributes</h3>
-        <h3 class="lang-ko-only">특별 속성</h3>
-        <div class="attributes-badges">
-            {% for attr in page.special_attributes %}
-            <span class="attribute-badge badge-{{ attr.tag }}">
-                <span class="badge-icon">✦</span>
-                <span class="lang-en-only">{{ attr.label_en }}</span>
-                <span class="lang-ko-only">{{ attr.label_ko }}</span>
-            </span>
-            {% endfor %}
-        </div>
-    </div>
-    {% endif %}
+    <div class="fortification-detail">
+        <div class="header-section">
+            <div class="detail-visual">
+                {% if page.thumbnail %}
+                <img src="{{ page.thumbnail | relative_url }}" alt="{{ page.title_en }}"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                {% endif %}
+                <div class="era-banner era-{{ page.era | default: 'ancient' }}" {% if page.thumbnail %}style="display:none;"{% endif %}>
+                    <div class="era-banner-top">
+                        <span class="era-pill {{ page.era | default: 'ancient' }}">
+                            <span class="lang-en-only">{{ page.era | default: 'ancient' | capitalize }}</span>
+                            <span class="lang-ko-only">
+                                {% if page.era == 'ancient' %}고대{% elsif page.era == 'medieval' %}중세{% elsif page.era == 'modern' %}근대{% elsif page.era == 'contemporary' %}현대{% else %}{{ page.era }}{% endif %}
+                            </span>
+                        </span>
+                        {% if page.year %}
+                        <span class="year-pill">
+                            {% if page.year < 0 %}{{ page.year | abs }} BCE{% else %}{{ page.year }} CE{% endif %}
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="era-banner-center">
+                        <span class="banner-emblem" aria-hidden="true">🏰</span>
+                        {% if page.region_en %}
+                        <span class="banner-region">
+                            <span class="lang-en-only">{{ page.region_en }}</span>
+                            <span class="lang-ko-only">{{ page.region_ko }}</span>
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
 
-    <div class="data-grid">
-        <!-- Location Information -->
-        {% if page.location or page.region_en %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Location</h3>
-            <h3 class="lang-ko-only">위치</h3>
-            <table class="info-table">
-                {% if page.region_en %}
-                <tr>
-                    <th class="lang-en-only">Region</th>
-                    <th class="lang-ko-only">지역</th>
-                    <td class="lang-en-only">{{ page.region_en }}</td>
-                    <td class="lang-ko-only">{{ page.region_ko }}</td>
-                </tr>
-                {% endif %}
-                {% if page.location %}
-                <tr>
-                    <th class="lang-en-only">Coordinates</th>
-                    <th class="lang-ko-only">좌표</th>
-                    <td>{{ page.location[0] }}, {{ page.location[1] }}</td>
-                </tr>
-                {% endif %}
-            </table>
+            <div class="title-section">
+                <div class="detail-meta-strip">
+                    <span class="era-pill {{ page.era | default: 'ancient' }}">
+                        <span class="lang-en-only">{{ page.era | default: 'ancient' | capitalize }} Era</span>
+                        <span class="lang-ko-only">
+                            {% if page.era == 'ancient' %}고대{% elsif page.era == 'medieval' %}중세{% elsif page.era == 'modern' %}근대{% elsif page.era == 'contemporary' %}현대{% else %}{{ page.era }}{% endif %}
+                        </span>
+                    </span>
+                    {% if page.year %}
+                    <span class="year-pill">
+                        {% if page.year < 0 %}{{ page.year | abs }} BCE / 기원전 {{ page.year | abs }}년{% else %}{{ page.year }} CE{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <h1 class="title-en lang-en-only">{{ page.title_en }}</h1>
+                <h1 class="title-ko lang-ko-only">{{ page.title_ko }}</h1>
+                <p class="summary-en lang-en-only">{{ page.summary_en }}</p>
+                <p class="summary-ko lang-ko-only">{{ page.summary_ko }}</p>
+            </div>
         </div>
-        {% endif %}
 
-        <!-- Strategic Metrics -->
-        {% if page.metrics %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Strategic Metrics</h3>
-            <h3 class="lang-ko-only">전략 지표</h3>
-            <table class="info-table">
-                {% if page.metrics.deterrence_level %}
-                <tr>
-                    <th class="lang-en-only">Deterrence Level</th>
-                    <th class="lang-ko-only">억지력</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.deterrence_level }}%"></div>
-                            <span class="metric-value">{{ page.metrics.deterrence_level }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-                {% if page.metrics.communication_efficiency %}
-                <tr>
-                    <th class="lang-en-only">Communication Efficiency</th>
-                    <th class="lang-ko-only">통신 효율성</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.communication_efficiency }}%"></div>
-                            <span class="metric-value">{{ page.metrics.communication_efficiency }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-                {% if page.metrics.resource_cost %}
-                <tr>
-                    <th class="lang-en-only">Resource Cost</th>
-                    <th class="lang-ko-only">자원 비용</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.resource_cost }}%"></div>
-                            <span class="metric-value">{{ page.metrics.resource_cost }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-                {% if page.metrics.defensive_durability %}
-                <tr>
-                    <th class="lang-en-only">Defensive Durability</th>
-                    <th class="lang-ko-only">방어 내구성</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.defensive_durability }}%"></div>
-                            <span class="metric-value">{{ page.metrics.defensive_durability }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-                {% if page.metrics.terrain_advantage %}
-                <tr>
-                    <th class="lang-en-only">Terrain Advantage</th>
-                    <th class="lang-ko-only">지형 이점</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.terrain_advantage }}%"></div>
-                            <span class="metric-value">{{ page.metrics.terrain_advantage }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-                {% if page.metrics.strategic_utility %}
-                <tr>
-                    <th class="lang-en-only">Strategic Utility</th>
-                    <th class="lang-ko-only">전략적 효용성</th>
-                    <td>
-                        <div class="metric-bar">
-                            <div class="metric-fill" style="width: {{ page.metrics.strategic_utility }}%; background: linear-gradient(90deg, #f39c12, #e67e22);"></div>
-                            <span class="metric-value">{{ page.metrics.strategic_utility }}/100</span>
-                        </div>
-                    </td>
-                </tr>
-                {% endif %}
-            </table>
+        {% if page.special_attributes %}
+        <div class="special-attributes-section">
+            <h3 class="lang-en-only">Special Attributes</h3>
+            <h3 class="lang-ko-only">특별 속성</h3>
+            <div class="attributes-badges">
+                {% for attr in page.special_attributes %}
+                <span class="attribute-badge badge-{{ attr.tag }}">
+                    <span class="badge-icon">✦</span>
+                    <span class="lang-en-only">{{ attr.label_en }}</span>
+                    <span class="lang-ko-only">{{ attr.label_ko }}</span>
+                </span>
+                {% endfor %}
+            </div>
         </div>
         {% endif %}
 
-        <!-- Historical Information -->
-        {% if page.history %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Historical Context</h3>
-            <h3 class="lang-ko-only">역사적 배경</h3>
-            <table class="info-table">
-                {% if page.history.period_en %}
-                <tr>
-                    <th class="lang-en-only">Period</th>
-                    <th class="lang-ko-only">시대</th>
-                    <td class="lang-en-only">{{ page.history.period_en }}</td>
-                    <td class="lang-ko-only">{{ page.history.period_ko }}</td>
-                </tr>
-                {% endif %}
-                {% if page.history.primary_builders_en %}
-                <tr>
-                    <th class="lang-en-only">Built By</th>
-                    <th class="lang-ko-only">건설자</th>
-                    <td class="lang-en-only">{{ page.history.primary_builders_en }}</td>
-                    <td class="lang-ko-only">{{ page.history.primary_builders_ko }}</td>
-                </tr>
-                {% endif %}
-                {% if page.history.construction_duration_en %}
-                <tr>
-                    <th class="lang-en-only">Construction Duration</th>
-                    <th class="lang-ko-only">건설 기간</th>
-                    <td class="lang-en-only">{{ page.history.construction_duration_en }}</td>
-                    <td class="lang-ko-only">{{ page.history.construction_duration_ko }}</td>
-                </tr>
-                {% endif %}
-                {% if page.history.total_length %}
-                <tr>
-                    <th class="lang-en-only">Total Length</th>
-                    <th class="lang-ko-only">전체 길이</th>
-                    <td>{{ page.history.total_length }}</td>
-                </tr>
-                {% endif %}
-            </table>
-        </div>
-        {% endif %}
+        <div class="data-grid">
+            {% if page.metrics %}
+            <div class="info-section">
+                <h3 class="lang-en-only">Strategic Metrics</h3>
+                <h3 class="lang-ko-only">전략 지표</h3>
+                <div class="metrics-layout">
+                    <table class="info-table">
+                        {% if page.metrics.deterrence_level %}
+                        <tr>
+                            <th class="lang-en-only">Deterrence Level</th>
+                            <th class="lang-ko-only">억지력</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: {{ page.metrics.deterrence_level }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.deterrence_level }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if page.metrics.communication_efficiency %}
+                        <tr>
+                            <th class="lang-en-only">Communication Efficiency</th>
+                            <th class="lang-ko-only">통신 효율성</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill emerald" style="width: {{ page.metrics.communication_efficiency }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.communication_efficiency }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if page.metrics.defensive_durability %}
+                        <tr>
+                            <th class="lang-en-only">Defensive Durability</th>
+                            <th class="lang-ko-only">방어 내구성</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: {{ page.metrics.defensive_durability }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.defensive_durability }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if page.metrics.terrain_advantage %}
+                        <tr>
+                            <th class="lang-en-only">Terrain Advantage</th>
+                            <th class="lang-ko-only">지형 이점</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill emerald" style="width: {{ page.metrics.terrain_advantage }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.terrain_advantage }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if page.metrics.resource_cost %}
+                        <tr>
+                            <th class="lang-en-only">Resource Cost</th>
+                            <th class="lang-ko-only">자원 비용</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill purple" style="width: {{ page.metrics.resource_cost }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.resource_cost }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if page.metrics.strategic_utility %}
+                        <tr>
+                            <th class="lang-en-only">Strategic Utility</th>
+                            <th class="lang-ko-only">전략적 효용성</th>
+                            <td>
+                                <div class="metric-bar">
+                                    <div class="metric-fill gold" style="width: {{ page.metrics.strategic_utility }}%"></div>
+                                    <span class="metric-value">{{ page.metrics.strategic_utility }}/100</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                    <div class="radar-wrap">
+                        <svg id="detailRadar" viewBox="0 0 260 240" aria-label="Strategic Profile Chart"></svg>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
 
-        <!-- Attribution (Who Built It & Who Commissioned It) -->
-        {% if page.attribution %}
-        <div class="info-section attribution-section">
-            <h3 class="lang-en-only">Attribution: Architects & Commissioners</h3>
-            <h3 class="lang-ko-only">귀속: 설계자 및 의뢰인</h3>
-            {% for attr in page.attribution %}
-            <div class="attribution-phase">
-                <h4 class="phase-title">
-                    <span class="lang-en-only">{{ attr.phase_en }}</span>
-                    <span class="lang-ko-only">{{ attr.phase_ko }}</span>
-                </h4>
+            {% if page.key_insight_en %}
+            <div class="info-section insight-highlight">
+                <h3 class="lang-en-only">Key Strategic Insight</h3>
+                <h3 class="lang-ko-only">핵심 전략 통찰</h3>
+                <p class="key-insight lang-en-only">{{ page.key_insight_en }}</p>
+                <p class="key-insight lang-ko-only">{{ page.key_insight_ko }}</p>
+            </div>
+            {% endif %}
+
+            {% if page.famous_siege %}
+            <div class="info-section siege-spotlight">
+                <h3 class="lang-en-only">Famous Historical Siege</h3>
+                <h3 class="lang-ko-only">역사적 주요 공성전</h3>
                 <table class="info-table">
-                    {% if attr.commissioner_en %}
+                    {% if page.famous_siege.year %}
                     <tr>
-                        <th class="lang-en-only">Commissioner</th>
-                        <th class="lang-ko-only">의뢰인</th>
-                        <td>
-                            <strong class="lang-en-only">{{ attr.commissioner_en }}</strong>
-                            <strong class="lang-ko-only">{{ attr.commissioner_ko }}</strong>
-                            <br>
-                            <span class="role-description lang-en-only">{{ attr.commissioner_role_en }}</span>
-                            <span class="role-description lang-ko-only">{{ attr.commissioner_role_ko }}</span>
-                        </td>
+                        <th class="lang-en-only">Year</th>
+                        <th class="lang-ko-only">연도</th>
+                        <td>{% if page.famous_siege.year < 0 %}{{ page.famous_siege.year | abs }} BCE{% else %}{{ page.famous_siege.year }} CE{% endif %}</td>
                     </tr>
                     {% endif %}
-                    {% if attr.chief_architect_en %}
+                    {% if page.famous_siege.duration_en %}
                     <tr>
-                        <th class="lang-en-only">Chief Architect</th>
-                        <th class="lang-ko-only">수석 설계자</th>
-                        <td>
-                            <strong class="lang-en-only">{{ attr.chief_architect_en }}</strong>
-                            <strong class="lang-ko-only">{{ attr.chief_architect_ko }}</strong>
-                            <br>
-                            <span class="role-description lang-en-only">{{ attr.architect_role_en }}</span>
-                            <span class="role-description lang-ko-only">{{ attr.architect_role_ko }}</span>
-                        </td>
+                        <th class="lang-en-only">Duration</th>
+                        <th class="lang-ko-only">기간</th>
+                        <td class="lang-en-only">{{ page.famous_siege.duration_en }}</td>
+                        <td class="lang-ko-only">{{ page.famous_siege.duration_ko }}</td>
                     </tr>
                     {% endif %}
-                    {% if attr.workforce_en %}
+                    {% if page.famous_siege.defender_en %}
                     <tr>
-                        <th class="lang-en-only">Workforce</th>
-                        <th class="lang-ko-only">노동력</th>
-                        <td>
-                            <span class="lang-en-only">{{ attr.workforce_en }}</span>
-                            <span class="lang-ko-only">{{ attr.workforce_ko }}</span>
-                        </td>
+                        <th class="lang-en-only">Defender</th>
+                        <th class="lang-ko-only">방어군</th>
+                        <td class="lang-en-only">{{ page.famous_siege.defender_en }}</td>
+                        <td class="lang-ko-only">{{ page.famous_siege.defender_ko }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.famous_siege.attacker_en %}
+                    <tr>
+                        <th class="lang-en-only">Attacker</th>
+                        <th class="lang-ko-only">공격군</th>
+                        <td class="lang-en-only">{{ page.famous_siege.attacker_en }}</td>
+                        <td class="lang-ko-only">{{ page.famous_siege.attacker_ko }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.famous_siege.outcome_en %}
+                    <tr>
+                        <th class="lang-en-only">Outcome</th>
+                        <th class="lang-ko-only">결과</th>
+                        <td class="lang-en-only">{{ page.famous_siege.outcome_en }}</td>
+                        <td class="lang-ko-only">{{ page.famous_siege.outcome_ko }}</td>
                     </tr>
                     {% endif %}
                 </table>
             </div>
-            {% endfor %}
-        </div>
-        {% endif %}
+            {% endif %}
 
-        <!-- Defense Features -->
-        {% if page.defense_features %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Defense Architecture</h3>
-            <h3 class="lang-ko-only">방어 구조</h3>
-            <ul class="features-list">
-                {% for feature in page.defense_features %}
-                <li class="lang-en-only">{{ feature.feature_en }}</li>
-                <li class="lang-ko-only">{{ feature.feature_ko }}</li>
+            <div class="two-col-grid">
+                {% if page.location or page.region_en %}
+                <div class="info-section">
+                    <h3 class="lang-en-only">Geographic Position</h3>
+                    <h3 class="lang-ko-only">지리적 위치</h3>
+                    <table class="info-table">
+                        {% if page.region_en %}
+                        <tr>
+                            <th class="lang-en-only">Region</th>
+                            <th class="lang-ko-only">지역</th>
+                            <td class="lang-en-only">{{ page.region_en }}</td>
+                            <td class="lang-ko-only">{{ page.region_ko }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if page.location %}
+                        <tr>
+                            <th class="lang-en-only">Coordinates</th>
+                            <th class="lang-ko-only">좌표</th>
+                            <td>{{ page.location[0] }}, {{ page.location[1] }}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+                {% endif %}
+
+                {% if page.history %}
+                <div class="info-section">
+                    <h3 class="lang-en-only">Historical Context</h3>
+                    <h3 class="lang-ko-only">역사적 배경</h3>
+                    <table class="info-table">
+                        {% if page.history.period_en %}
+                        <tr>
+                            <th class="lang-en-only">Period</th>
+                            <th class="lang-ko-only">시대</th>
+                            <td class="lang-en-only">{{ page.history.period_en }}</td>
+                            <td class="lang-ko-only">{{ page.history.period_ko }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if page.history.primary_builders_en %}
+                        <tr>
+                            <th class="lang-en-only">Built By</th>
+                            <th class="lang-ko-only">건설 주체</th>
+                            <td class="lang-en-only">{{ page.history.primary_builders_en }}</td>
+                            <td class="lang-ko-only">{{ page.history.primary_builders_ko }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if page.history.construction_duration_en %}
+                        <tr>
+                            <th class="lang-en-only">Construction</th>
+                            <th class="lang-ko-only">건설 기간</th>
+                            <td class="lang-en-only">{{ page.history.construction_duration_en }}</td>
+                            <td class="lang-ko-only">{{ page.history.construction_duration_ko }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if page.history.total_length %}
+                        <tr>
+                            <th class="lang-en-only">Scale / Length</th>
+                            <th class="lang-ko-only">규모 / 길이</th>
+                            <td>{{ page.history.total_length }}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if page.attribution %}
+            <div class="info-section attribution-section">
+                <h3 class="lang-en-only">Attribution: Architects &amp; Commissioners</h3>
+                <h3 class="lang-ko-only">설계자 및 건설 주도자</h3>
+                {% for attr in page.attribution %}
+                <div class="attribution-phase">
+                    <h4 class="phase-title">
+                        <span class="lang-en-only">{{ attr.phase_en }}</span>
+                        <span class="lang-ko-only">{{ attr.phase_ko }}</span>
+                    </h4>
+                    <table class="info-table">
+                        {% if attr.commissioner_en %}
+                        <tr>
+                            <th class="lang-en-only">Commissioner</th>
+                            <th class="lang-ko-only">추진자</th>
+                            <td>
+                                <strong class="lang-en-only">{{ attr.commissioner_en }}</strong>
+                                <strong class="lang-ko-only">{{ attr.commissioner_ko }}</strong>
+                                {% if attr.commissioner_role_en %}
+                                <span class="role-description lang-en-only">{{ attr.commissioner_role_en }}</span>
+                                <span class="role-description lang-ko-only">{{ attr.commissioner_role_ko }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if attr.chief_architect_en %}
+                        <tr>
+                            <th class="lang-en-only">Chief Architect</th>
+                            <th class="lang-ko-only">수석 설계자</th>
+                            <td>
+                                <strong class="lang-en-only">{{ attr.chief_architect_en }}</strong>
+                                <strong class="lang-ko-only">{{ attr.chief_architect_ko }}</strong>
+                                {% if attr.architect_role_en %}
+                                <span class="role-description lang-en-only">{{ attr.architect_role_en }}</span>
+                                <span class="role-description lang-ko-only">{{ attr.architect_role_ko }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if attr.workforce_en %}
+                        <tr>
+                            <th class="lang-en-only">Workforce</th>
+                            <th class="lang-ko-only">동원 인력</th>
+                            <td>
+                                <span class="lang-en-only">{{ attr.workforce_en }}</span>
+                                <span class="lang-ko-only">{{ attr.workforce_ko }}</span>
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
                 {% endfor %}
-            </ul>
-        </div>
-        {% endif %}
+            </div>
+            {% endif %}
 
-        <!-- Key Insight -->
-        {% if page.key_insight_en %}
-        <div class="info-section insight-highlight">
-            <h3 class="lang-en-only">Key Insight</h3>
-            <h3 class="lang-ko-only">핵심 통찰</h3>
-            <p class="key-insight lang-en-only">{{ page.key_insight_en }}</p>
-            <p class="key-insight lang-ko-only">{{ page.key_insight_ko }}</p>
-        </div>
-        {% endif %}
+            {% if page.defense_features %}
+            <div class="info-section">
+                <h3 class="lang-en-only">Defense Architecture</h3>
+                <h3 class="lang-ko-only">방어 건축 특징</h3>
+                <ul class="features-list">
+                    {% for feature in page.defense_features %}
+                    <li class="lang-en-only">{{ feature.feature_en }}</li>
+                    <li class="lang-ko-only">{{ feature.feature_ko }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
 
-        <!-- Modern Applications -->
-        {% if page.modern_applications_en %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Modern Relevance</h3>
-            <h3 class="lang-ko-only">현대적 의의</h3>
-            <ul class="applications-list lang-en-only">
-                {% for app in page.modern_applications_en %}
-                <li>{{ app }}</li>
-                {% endfor %}
-            </ul>
-            <ul class="applications-list lang-ko-only">
-                {% for app in page.modern_applications_ko %}
-                <li>{{ app }}</li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endif %}
+            <div class="two-col-grid">
+                {% if page.modern_applications_en %}
+                <div class="info-section">
+                    <h3 class="lang-en-only">Modern Relevance</h3>
+                    <h3 class="lang-ko-only">현대적 의의</h3>
+                    <ul class="applications-list lang-en-only">
+                        {% for app in page.modern_applications_en %}
+                        <li>{{ app }}</li>
+                        {% endfor %}
+                    </ul>
+                    <ul class="applications-list lang-ko-only">
+                        {% for app in page.modern_applications_ko %}
+                        <li>{{ app }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
 
-        <!-- Strategic Lessons -->
-        {% if page.lessons_learned %}
-        <div class="info-section">
-            <h3 class="lang-en-only">Strategic Lessons</h3>
-            <h3 class="lang-ko-only">전략적 교훈</h3>
-            <ul class="lessons-list">
-                {% for lesson in page.lessons_learned %}
-                <li class="lang-en-only">{{ lesson.lesson_en }}</li>
-                <li class="lang-ko-only">{{ lesson.lesson_ko }}</li>
-                {% endfor %}
-            </ul>
+                {% if page.lessons_learned %}
+                <div class="info-section">
+                    <h3 class="lang-en-only">Strategic Lessons</h3>
+                    <h3 class="lang-ko-only">전략적 교훈</h3>
+                    <ul class="lessons-list">
+                        {% for lesson in page.lessons_learned %}
+                        <li class="lang-en-only">{{ lesson.lesson_en }}</li>
+                        <li class="lang-ko-only">{{ lesson.lesson_ko }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
         </div>
-        {% endif %}
-    </div>
 
-    <div class="back-link">
-        <a href="{{ '/' | relative_url }}">&larr; <span class="lang-en-only">Back to Dashboard</span><span class="lang-ko-only">대시보드로 돌아가기</span></a>
+        <div class="back-link">
+            <a href="{{ '/fortifications/' | relative_url }}">&larr; <span class="lang-en-only">All Defense Structures</span><span class="lang-ko-only">모든 방어 구조</span></a>
+            <a href="{{ '/simulator/' | relative_url }}"><span class="lang-en-only">Test in Simulator &rarr;</span><span class="lang-ko-only">시뮬레이터에서 테스트 &rarr;</span></a>
+        </div>
     </div>
 </div>
+
+{% if page.metrics %}
+<script>
+(function() {
+    const svg = document.getElementById('detailRadar');
+    if (!svg) return;
+    const rawAxes = [
+        { en: 'Deterrence', ko: '억지력', val: {{ page.metrics.deterrence_level | default: 0 }} },
+        { en: 'Comm.', ko: '통신', val: {{ page.metrics.communication_efficiency | default: 0 }} },
+        { en: 'Durability', ko: '내구성', val: {{ page.metrics.defensive_durability | default: 0 }} },
+        { en: 'Terrain', ko: '지형', val: {{ page.metrics.terrain_advantage | default: 0 }} },
+        { en: 'Cost', ko: '자원', val: {{ page.metrics.resource_cost | default: 0 }} },
+        { en: 'Utility', ko: '효용성', val: {{ page.metrics.strategic_utility | default: 0 }} }
+    ];
+
+    function renderRadar() {
+        const lang = document.body.getAttribute('data-lang') || 'en';
+        const cx = 130, cy = 120, r = 78;
+        const n = rawAxes.length;
+        let html = '';
+
+        [0.25, 0.5, 0.75, 1].forEach(function(scale) {
+            const pts = rawAxes.map(function(_, i) {
+                const a = (Math.PI * 2 * i / n) - Math.PI / 2;
+                return (cx + r * scale * Math.cos(a)).toFixed(1) + ',' + (cy + r * scale * Math.sin(a)).toFixed(1);
+            }).join(' ');
+            html += `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>`;
+        });
+
+        rawAxes.forEach(function(axis, i) {
+            const a = (Math.PI * 2 * i / n) - Math.PI / 2;
+            const x2 = cx + r * Math.cos(a);
+            const y2 = cy + r * Math.sin(a);
+            html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>`;
+            const lx = cx + (r + 22) * Math.cos(a);
+            const ly = cy + (r + 18) * Math.sin(a);
+            const label = lang === 'ko' ? axis.ko : axis.en;
+            html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#94a3b8" font-size="10.5" font-weight="600">${label}</text>`;
+        });
+
+        const dataPts = rawAxes.map(function(axis, i) {
+            const a = (Math.PI * 2 * i / n) - Math.PI / 2;
+            const ratio = Math.max(0, Math.min(100, axis.val)) / 100;
+            return (cx + r * ratio * Math.cos(a)).toFixed(1) + ',' + (cy + r * ratio * Math.sin(a)).toFixed(1);
+        }).join(' ');
+
+        html += `<polygon points="${dataPts}" fill="rgba(59,130,246,0.28)" stroke="#60a5fa" stroke-width="2"/>`;
+
+        rawAxes.forEach(function(axis, i) {
+            const a = (Math.PI * 2 * i / n) - Math.PI / 2;
+            const ratio = Math.max(0, Math.min(100, axis.val)) / 100;
+            const px = cx + r * ratio * Math.cos(a);
+            const py = cy + r * ratio * Math.sin(a);
+            html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="#e2b154" stroke="#0b1118" stroke-width="1.5"/>`;
+        });
+
+        svg.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderRadar);
+    document.addEventListener('languageChanged', renderRadar);
+})();
+</script>
+{% endif %}

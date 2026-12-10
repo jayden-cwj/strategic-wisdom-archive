@@ -1,47 +1,52 @@
 ---
 layout: default
-title: Military History
+title_en: "Military History"
+title_ko: "군사 역사"
 permalink: /military-history/
 ---
 
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <div class="page-eyebrow">
+            <span class="lang-en-only">📜 Chronological Archive of Conflicts</span>
+            <span class="lang-ko-only">📜 시대별 군사 역사 연대기</span>
+        </div>
+        <h1 class="lang-en-only">Military History &amp; Defensive Turning Points</h1>
+        <h1 class="lang-ko-only">군사 역사와 방어 전략의 전환점</h1>
+        <p class="lang-en-only">
+            Examine major conflicts across eras to see how geography, fortifications, logistics, and adaptive doctrine determined the fate of empires.
+        </p>
+        <p class="lang-ko-only">
+            고대부터 현대까지의 주요 전쟁을 통해 지형, 방어 요새, 보급선, 그리고 전략적 적응력이 제국의 운명을 어떻게 가르는지 살펴보세요.
+        </p>
+    </div>
+</section>
+
 <div class="military-history-page container">
-    <!-- Page Header -->
-    
-    <!-- Introduction -->
-    <!-- Era-Based Organization -->
     <div class="historical-timeline">
-        <!-- Era Filter -->
         <div class="era-filter-container">
-            <label class="filter-label lang-en-only">Filter by Era:</label>
-            <label class="filter-label lang-ko-only">시대별 필터:</label>
+            <span class="filter-label lang-en-only">Filter by Era</span>
+            <span class="filter-label lang-ko-only">시대별 필터</span>
             <div class="era-filter-buttons">
-                <button class="era-filter-btn active" data-era="all">
-                    <span class="lang-en-only">All Eras</span>
-                    <span class="lang-ko-only">모든 시대</span>
+                <button class="era-filter-btn active" data-era="all" type="button">
+                    <span class="lang-en-only">All Eras ({{ site.wars.size }})</span>
+                    <span class="lang-ko-only">모든 시대 ({{ site.wars.size }})</span>
                 </button>
-                <button class="era-filter-btn" data-era="ancient">
-                    <span class="lang-en-only">Ancient</span>
-                    <span class="lang-ko-only">고대</span>
+                <button class="era-filter-btn" data-era="ancient" type="button">
+                    <span class="lang-en-only">🏛️ Ancient</span>
+                    <span class="lang-ko-only">🏛️ 고대</span>
                 </button>
-                <button class="era-filter-btn" data-era="medieval">
-                    <span class="lang-en-only">Medieval</span>
-                    <span class="lang-ko-only">중세</span>
+                <button class="era-filter-btn" data-era="medieval" type="button">
+                    <span class="lang-en-only">🏰 Medieval</span>
+                    <span class="lang-ko-only">🏰 중세</span>
                 </button>
-                <button class="era-filter-btn" data-era="modern">
-                    <span class="lang-en-only">Modern</span>
-                    <span class="lang-ko-only">근대</span>
+                <button class="era-filter-btn" data-era="modern" type="button">
+                    <span class="lang-en-only">⚔️ Modern</span>
+                    <span class="lang-ko-only">⚔️ 근대</span>
                 </button>
-                <button class="era-filter-btn" data-era="contemporary">
-                    <span class="lang-en-only">Contemporary</span>
-                    <span class="lang-ko-only">현대</span>
-                </button>
-                <button class="era-filter-btn" data-era="scifi">
-                    <span class="lang-en-only">Sci-Fi</span>
-                    <span class="lang-ko-only">공상 과학</span>
-                </button>
-                <button class="era-filter-btn" data-era="fantasy">
-                    <span class="lang-en-only">Fantasy</span>
-                    <span class="lang-ko-only">판타지</span>
+                <button class="era-filter-btn" data-era="contemporary" type="button">
+                    <span class="lang-en-only">🛡️ Contemporary</span>
+                    <span class="lang-ko-only">🛡️ 현대</span>
                 </button>
             </div>
         </div>
@@ -52,249 +57,183 @@ permalink: /military-history/
         {% for era in eras %}
             {% assign era_wars = all_wars | where: "era", era %}
             {% if era_wars.size > 0 %}
-            <div class="era-section" data-era="{{ era }}">
-                <h3 class="era-title">
+            <section class="era-section" data-era="{{ era }}">
+                <h2 class="era-title">
                     {% if era == "ancient" %}
                         <span class="lang-en-only">🏛️ Ancient Era (Before 500 CE)</span>
-                        <span class="lang-ko-only">🏛️ 고대 (500년 이전)</span>
+                        <span class="lang-ko-only">🏛️ 고대 (서기 500년 이전)</span>
                     {% elsif era == "medieval" %}
-                        <span class="lang-en-only">🏰 Medieval Era (500-1500)</span>
-                        <span class="lang-ko-only">🏰 중세 (500-1500년)</span>
+                        <span class="lang-en-only">🏰 Medieval Era (500–1500 CE)</span>
+                        <span class="lang-ko-only">🏰 중세 (500–1500년)</span>
                     {% elsif era == "modern" %}
-                        <span class="lang-en-only">⚔️ Modern Era (1500-1900)</span>
-                        <span class="lang-ko-only">⚔️ 근대 (1500-1900년)</span>
+                        <span class="lang-en-only">⚔️ Modern Era (1500–1900 CE)</span>
+                        <span class="lang-ko-only">⚔️ 근대 (1500–1900년)</span>
                     {% elsif era == "contemporary" %}
-                        <span class="lang-en-only">🛡️ Contemporary Era (1900-Present)</span>
-                        <span class="lang-ko-only">🛡️ 현대 (1900년-현재)</span>
+                        <span class="lang-en-only">🛡️ Contemporary Era (1900–Present)</span>
+                        <span class="lang-ko-only">🛡️ 현대 (1900년–현재)</span>
                     {% elsif era == "scifi" %}
                         <span class="lang-en-only">🚀 Science Fiction</span>
                         <span class="lang-ko-only">🚀 공상과학</span>
                     {% elsif era == "fantasy" %}
-                        <span class="lang-en-only">🐉 Fantasy Settings</span>
+                        <span class="lang-en-only">🐉 Fantasy</span>
                         <span class="lang-ko-only">🐉 판타지</span>
                     {% endif %}
-                    <span class="entry-count">({{ era_wars.size }} wars)</span>
-                </h3>
+                    <span class="entry-count">{{ era_wars.size }}</span>
+                </h2>
 
-                <div class="era-entries">
+                <div class="grid-container">
                     {% for war in era_wars %}
-                    <a href="{{ war.url | relative_url }}" class="history-entry-card war-card">
-                        <div class="entry-type">
-                            <span class="type-badge war-badge lang-en-only">War / Conflict</span>
-                            <span class="type-badge war-badge lang-ko-only">전쟁 / 분쟁</span>
+                    <a href="{{ war.url | relative_url }}" class="item-card">
+                        <div class="card-visual">
+                            <div class="era-banner era-war">
+                                <div class="era-banner-top">
+                                    <span class="era-pill war">
+                                        <span class="lang-en-only">War / Conflict</span>
+                                        <span class="lang-ko-only">전쟁 / 분쟁</span>
+                                    </span>
+                                    {% if war.war_info.period_en %}
+                                    <span class="year-pill">
+                                        <span class="lang-en-only">{{ war.war_info.period_en }}</span>
+                                        <span class="lang-ko-only">{{ war.war_info.period_ko }}</span>
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <div class="era-banner-center">
+                                    <span class="banner-emblem" aria-hidden="true">📜</span>
+                                    {% if war.war_info.location_en %}
+                                    <span class="banner-region">
+                                        <span class="lang-en-only">{{ war.war_info.location_en }}</span>
+                                        <span class="lang-ko-only">{{ war.war_info.location_ko }}</span>
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
                         </div>
-                        <h4 class="entry-title">
-                            <span class="lang-en-only">{{ war.title_en }}</span>
-                            <span class="lang-ko-only">{{ war.title_ko }}</span>
-                        </h4>
-                        <p class="entry-summary">
-                            <span class="lang-en-only">{{ war.summary_en | truncate: 120 }}</span>
-                            <span class="lang-ko-only">{{ war.summary_ko | truncate: 120 }}</span>
-                        </p>
-                        {% if war.war_info.period_en %}
-                        <div class="entry-year">
-                            <span class="lang-en-only">{{ war.war_info.period_en }}</span>
-                            <span class="lang-ko-only">{{ war.war_info.period_ko }}</span>
+                        <div class="card-content">
+                            <h3 class="card-title lang-en-only">{{ war.title_en }}</h3>
+                            <h3 class="card-title lang-ko-only">{{ war.title_ko }}</h3>
+                            <p class="card-summary lang-en-only">{{ war.summary_en }}</p>
+                            <p class="card-summary lang-ko-only">{{ war.summary_ko }}</p>
+                            <div class="card-metrics">
+                                {% if war.defensive_structures %}
+                                <span class="metric-badge">
+                                    🏰 {{ war.defensive_structures.size }}
+                                    <span class="lang-en-only">Fortifications</span>
+                                    <span class="lang-ko-only">요새</span>
+                                </span>
+                                {% endif %}
+                                {% if war.major_battles %}
+                                <span class="metric-badge">
+                                    ⚔️ {{ war.major_battles.size }}
+                                    <span class="lang-en-only">Battles</span>
+                                    <span class="lang-ko-only">전투</span>
+                                </span>
+                                {% endif %}
+                            </div>
                         </div>
-                        {% endif %}
                     </a>
                     {% endfor %}
                 </div>
-            </div>
+            </section>
             {% endif %}
         {% endfor %}
 
-        <!-- Empty State -->
-        <div class="empty-state" style="display: none;">
-            <p class="lang-en-only">No wars found for the selected era.</p>
-            <p class="lang-ko-only">선택한 시대에 전쟁이 없습니다.</p>
+        <div class="empty-state" id="warEmptyState" style="display: none;">
+            <p class="lang-en-only">No recorded wars found for the selected era.</p>
+            <p class="lang-ko-only">선택한 시대에 등록된 전쟁 사례가 없습니다.</p>
         </div>
     </div>
 
-    <!-- Quick Navigation -->
     <div class="quick-navigation">
-        <h2 class="lang-en-only">Explore by Category</h2>
-        <h2 class="lang-ko-only">카테고리별 탐색</h2>
+        <div class="section-header">
+            <h2 class="section-title lang-en-only">Continue Exploring</h2>
+            <h2 class="section-title lang-ko-only">카테고리별 탐색</h2>
+        </div>
 
         <div class="nav-cards">
-            <a href="{{ '/fortifications/' | relative_url }}" class="nav-card fortifications-card">
+            <a href="{{ '/fortifications/' | relative_url }}" class="nav-card">
                 <div class="nav-icon">🏰</div>
-                <h3 class="lang-en-only">Defense Structures</h3>
-                <h3 class="lang-ko-only">방어 구조</h3>
-                <p class="lang-en-only">Fortifications, walls, and defensive architecture</p>
-                <p class="lang-ko-only">요새, 성벽 및 방어 건축</p>
-                <div class="nav-count">{{ site.fortifications.size }} entries</div>
+                <div>
+                    <h3 class="lang-en-only">Defense Structures</h3>
+                    <h3 class="lang-ko-only">방어 구조</h3>
+                    <p class="lang-en-only">Fortifications, walls, and defensive architecture</p>
+                    <p class="lang-ko-only">요새, 성벽 및 방어 건축 아카이브</p>
+                    <span class="nav-count">{{ site.fortifications.size }} <span class="lang-en-only">entries</span><span class="lang-ko-only">건 수록</span></span>
+                </div>
             </a>
 
-            <a href="{{ '/strategies/' | relative_url }}" class="nav-card strategies-card">
+            <a href="{{ '/strategies/' | relative_url }}" class="nav-card">
                 <div class="nav-icon">⚔️</div>
-                <h3 class="lang-en-only">Strategic Systems</h3>
-                <h3 class="lang-ko-only">전략 시스템</h3>
-                <p class="lang-en-only">Tactical innovations and defensive strategies</p>
-                <p class="lang-ko-only">전술적 혁신과 방어 전략</p>
-                <div class="nav-count">{{ site.strategies.size }} entries</div>
+                <div>
+                    <h3 class="lang-en-only">Strategic Systems</h3>
+                    <h3 class="lang-ko-only">전략 시스템</h3>
+                    <p class="lang-en-only">Tactical innovations and enduring defensive doctrines</p>
+                    <p class="lang-ko-only">전술적 혁신과 시대를 초월한 방어 교리</p>
+                    <span class="nav-count">{{ site.strategies.size }} <span class="lang-en-only">entries</span><span class="lang-ko-only">건 수록</span></span>
+                </div>
             </a>
         </div>
     </div>
 </div>
 
 <style>
-/* Military History Page Styles */
 .military-history-page {
-    padding: 2rem 0;
+    padding-bottom: 3rem;
 }
 
-.page-header {
-    text-align: center;
-    padding: 3rem 0 2rem;
-    background: linear-gradient(180deg, #1a252f 0%, #0f1419 100%);
-    margin-bottom: 3rem;
-    border-radius: 12px;
-}
-
-.page-header h1 {
-    font-size: 3rem;
-    color: #3498db;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 1rem;
-}
-
-.page-subtitle {
-    color: #95a5a6;
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-/* Archive Statistics */
-.archive-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
-}
-
-.stat-card {
-    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
-    padding: 2rem;
-    border-radius: 12px;
-    text-align: center;
-    border: 2px solid #34495e;
-    transition: all 0.3s ease;
-}
-
-.stat-card:hover {
-    border-color: #3498db;
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
-}
-
-.stat-number {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #3498db;
-    margin-bottom: 0.5rem;
-}
-
-.stat-label {
-    color: #95a5a6;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Introduction */
-.archive-introduction {
-    background: linear-gradient(135deg, #34495e15, #2c3e5015);
-    padding: 2rem;
-    border-radius: 12px;
-    margin-bottom: 3rem;
-    border-left: 4px solid #3498db;
-}
-
-.archive-introduction h2 {
-    color: #3498db;
-    font-size: 2rem;
-    margin-bottom: 1rem;
-}
-
-.archive-introduction p {
-    color: #bdc3c7;
-    font-size: 1.1rem;
-    line-height: 1.8;
-}
-
-/* Historical Timeline */
-.historical-timeline {
-    margin-bottom: 3rem;
-}
-
-.historical-timeline > h2 {
-    color: #3498db;
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-/* Era Filter */
 .era-filter-container {
-    background: linear-gradient(135deg, #34495e15, #2c3e5015);
-    padding: 1.5rem 2rem;
-    border-radius: 12px;
+    background: var(--bg-surface);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-md);
     margin-bottom: 2.5rem;
-    border: 2px solid #34495e;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
 }
 
 .filter-label {
-    display: block;
-    color: #3498db;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
 }
 
 .era-filter-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.55rem;
 }
 
 .era-filter-btn {
-    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
-    border: 2px solid #34495e;
-    border-radius: 25px;
-    padding: 0.75rem 1.5rem;
-    color: #95a5a6;
-    font-size: 0.95rem;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.1rem;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.88rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .era-filter-btn:hover {
-    border-color: #3498db;
-    color: #3498db;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
 }
 
 .era-filter-btn.active {
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    border-color: #3498db;
+    background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+    border-color: var(--accent-blue);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
 }
 
 .era-section {
-    margin-bottom: 3rem;
-    transition: opacity 0.3s ease, max-height 0.3s ease;
+    margin-bottom: 3.25rem;
 }
 
 .era-section.hidden {
@@ -302,223 +241,94 @@ permalink: /military-history/
 }
 
 .era-title {
-    color: #5dade2;
-    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-primary);
+    font-size: 1.45rem;
     margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #34495e;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .entry-count {
-    color: #95a5a6;
-    font-size: 1rem;
-    font-weight: normal;
-    margin-left: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: rgba(226, 177, 84, 0.14);
+    border: 1px solid rgba(226, 177, 84, 0.3);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
 }
 
-.era-entries {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-}
-
-.history-entry-card {
-    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
-    border-radius: 8px;
-    padding: 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    border: 2px solid #34495e;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.history-entry-card:hover {
-    transform: translateY(-5px);
-    border-color: #3498db;
-    box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
-}
-
-.entry-type {
-    margin-bottom: 0.75rem;
-}
-
-.type-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 15px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.fortification-badge {
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: #fff;
-}
-
-.strategy-badge {
-    background: linear-gradient(135deg, #9b59b6, #8e44ad);
-    color: #fff;
-}
-
-.war-badge {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: #fff;
-}
-
-.entry-title {
-    color: #3498db;
-    font-size: 1.3rem;
-    margin-bottom: 0.75rem;
-}
-
-.entry-summary {
-    color: #bdc3c7;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    flex-grow: 1;
-    margin-bottom: 0.75rem;
-}
-
-.entry-year {
-    color: #95a5a6;
-    font-size: 0.85rem;
-    font-style: italic;
-    border-top: 1px solid #34495e;
-    padding-top: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-/* Empty State */
-.empty-state {
-    background: linear-gradient(135deg, #34495e15, #2c3e5015);
-    padding: 3rem;
-    border-radius: 12px;
-    text-align: center;
-    border: 2px dashed #34495e;
-    margin: 2rem 0;
-}
-
-.empty-state p {
-    color: #95a5a6;
-    font-size: 1.2rem;
-    margin: 0;
-}
-
-/* Quick Navigation */
 .quick-navigation {
-    margin-top: 4rem;
-}
-
-.quick-navigation > h2 {
-    color: #3498db;
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    margin-top: 3.5rem;
 }
 
 .nav-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .nav-card {
-    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
-    border-radius: 12px;
-    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
     text-decoration: none;
     color: inherit;
-    border: 2px solid #34495e;
-    transition: all 0.3s ease;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: all 0.25s ease;
 }
 
 .nav-card:hover {
-    transform: translateY(-8px);
-    border-color: #3498db;
-    box-shadow: 0 12px 24px rgba(52, 152, 219, 0.4);
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-md);
 }
 
 .nav-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
+    font-size: 2.8rem;
+    flex-shrink: 0;
 }
 
 .nav-card h3 {
-    color: #3498db;
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
 }
 
 .nav-card p {
-    color: #bdc3c7;
-    font-size: 1rem;
-    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
 }
 
 .nav-count {
-    color: #95a5a6;
-    font-size: 0.9rem;
-    font-style: italic;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .page-header h1 {
-        font-size: 2rem;
-    }
-
-    .page-subtitle {
-        font-size: 1rem;
-    }
-
-    .era-entries {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .era-filter-buttons {
-        gap: 0.5rem;
-    }
-
-    .era-filter-btn {
-        padding: 0.5rem 1rem;
-        font-size: 0.85rem;
-    }
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-blue-light);
 }
 </style>
 
 <script>
-// Era Filter Functionality
 document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.era-filter-btn');
     const eraSections = document.querySelectorAll('.era-section');
-    const emptyState = document.querySelector('.empty-state');
+    const emptyState = document.getElementById('warEmptyState');
 
-    // Add click event to each filter button
-    filterButtons.forEach(button => {
+    filterButtons.forEach(function(button) {
         button.addEventListener('click', function() {
             const selectedEra = this.dataset.era;
-
-            // Update active button state
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons.forEach(function(btn) { btn.classList.remove('active'); });
             this.classList.add('active');
 
-            // Show/hide era sections based on filter
             let visibleCount = 0;
-            eraSections.forEach(section => {
-                const sectionEra = section.dataset.era;
-
-                if (selectedEra === 'all' || selectedEra === sectionEra) {
+            eraSections.forEach(function(section) {
+                if (selectedEra === 'all' || selectedEra === section.dataset.era) {
                     section.classList.remove('hidden');
                     visibleCount++;
                 } else {
@@ -526,18 +336,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            // Show empty state if no sections are visible
-            if (visibleCount === 0) {
-                emptyState.style.display = 'block';
-            } else {
-                emptyState.style.display = 'none';
-            }
-
-            // Scroll to timeline section smoothly
-            document.querySelector('.historical-timeline').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
         });
     });
 });
