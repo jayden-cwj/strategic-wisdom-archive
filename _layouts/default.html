@@ -124,6 +124,27 @@
     </footer>
 
     <script>
+        // Fall back to the era banner when a thumbnail is missing or fails to load,
+        // including images that already failed before this handler was attached.
+        (function() {
+            function showFallback(img) {
+                img.style.display = 'none';
+                var next = img.nextElementSibling;
+                if (next) next.style.display = 'flex';
+            }
+            document.addEventListener('error', function(e) {
+                if (e.target && e.target.tagName === 'IMG' && e.target.closest('.card-visual, .detail-visual')) {
+                    showFallback(e.target);
+                }
+            }, true);
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.card-visual img, .detail-visual img').forEach(function(img) {
+                    if (img.complete && img.naturalWidth === 0) showFallback(img);
+                });
+            });
+        })();
+    </script>
+    <script>
         (function() {
             const browserLang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
             const savedLang = localStorage.getItem('language') || browserLang;

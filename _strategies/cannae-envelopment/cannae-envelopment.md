@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/cannae-envelopment.svg
 id: "cannae-envelopment"
 permalink: /strategies/cannae-envelopment/
 

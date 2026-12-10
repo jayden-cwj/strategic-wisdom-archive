@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "cheonli-jangseong"
 permalink: /fortifications/cheonli-jangseong/
-thumbnail: /assets/images/fortifications/cheonli-jangseong.jpg
+thumbnail: /assets/images/fortifications/cheonli-jangseong.svg
 
 # Bilingual Metadata
 title_en: "Cheonli Jangseong (Thousand Li Wall)"

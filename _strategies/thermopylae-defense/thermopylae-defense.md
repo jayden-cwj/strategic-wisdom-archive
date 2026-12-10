@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/thermopylae-defense.svg
 id: "thermopylae-defense"
 permalink: /strategies/thermopylae-defense/
 

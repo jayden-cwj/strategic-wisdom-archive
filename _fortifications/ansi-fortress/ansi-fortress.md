@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "ansi-fortress"
 permalink: /fortifications/ansi-fortress/
-thumbnail: /assets/images/fortifications/ansi-fortress.jpg
+thumbnail: /assets/images/fortifications/ansi-fortress.svg
 
 # Bilingual Metadata
 title_en: "Ansi Fortress"

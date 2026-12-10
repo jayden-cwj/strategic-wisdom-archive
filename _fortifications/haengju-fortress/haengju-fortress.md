@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/haengju-fortress.svg
 id: "haengju-fortress"
 permalink: /fortifications/haengju-fortress/
 

@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "bisa-fortress"
 permalink: /fortifications/bisa-fortress/
-thumbnail: /assets/images/fortifications/bisa-fortress.jpg
+thumbnail: /assets/images/fortifications/bisa-fortress.svg
 
 # Bilingual Metadata
 title_en: "Bisa Fortress (Great Black Mountain Fortress)"

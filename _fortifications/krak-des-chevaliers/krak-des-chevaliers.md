@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/krak-des-chevaliers.svg
 id: "krak-des-chevaliers"
 permalink: /fortifications/krak-des-chevaliers/
 

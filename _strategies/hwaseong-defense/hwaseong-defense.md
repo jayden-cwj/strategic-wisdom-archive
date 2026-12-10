@@ -2,7 +2,7 @@
 layout: strategy-template
 id: "hwaseong-defense"
 permalink: /strategies/hwaseong-defense/
-thumbnail: /assets/images/strategies/hwaseong-defense.jpg
+thumbnail: /assets/images/strategies/hwaseong-defense.svg
 
 # Bilingual Metadata
 title_en: "Hwaseong Fortress Defense System"

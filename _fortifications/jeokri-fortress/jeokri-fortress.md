@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "jeokri-fortress"
 permalink: /fortifications/jeokri-fortress/
-thumbnail: /assets/images/fortifications/jeokri-fortress.jpg
+thumbnail: /assets/images/fortifications/jeokri-fortress.svg
 
 # Bilingual Metadata
 title_en: "Jeokri Fortress"

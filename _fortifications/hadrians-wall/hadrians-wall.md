@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/hadrians-wall.svg
 id: "hadrians-wall"
 permalink: /fortifications/hadrians-wall/
 

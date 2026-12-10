@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/theodosian-walls.svg
 id: "theodosian-walls"
 permalink: /fortifications/theodosian-walls/
 

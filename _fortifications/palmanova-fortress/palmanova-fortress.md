@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/palmanova-fortress.svg
 id: "palmanova-fortress"
 permalink: /fortifications/palmanova-fortress/
 

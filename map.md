@@ -274,9 +274,26 @@ permalink: /map/
         map.fitBounds(group.getBounds().pad(0.18));
     }
 
+    // Leaflet measured the container before the page styles were applied (the <style>
+    // block sits below this script), which leaves the map partially rendered.
+    // Re-measure whenever the layout settles or the container is resized.
+    function refreshMapSize() {
+        map.invalidateSize({ animate: false });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        refreshMapSize();
         renderMapAndList();
         fitAllMarkers();
+
+        window.addEventListener('load', function() {
+            refreshMapSize();
+            fitAllMarkers();
+        });
+        window.addEventListener('resize', refreshMapSize);
+        if (window.ResizeObserver) {
+            new ResizeObserver(refreshMapSize).observe(document.getElementById('defense-map'));
+        }
 
         document.querySelectorAll('.map-filter-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
@@ -381,6 +398,8 @@ permalink: /map/
 }
 
 #defense-map {
+    width: 100%;
+    min-height: 440px;
     height: 620px;
     border-radius: var(--radius-md);
     overflow: hidden;

@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/maginot-line.svg
 id: "maginot-line"
 permalink: /fortifications/maginot-line/
 

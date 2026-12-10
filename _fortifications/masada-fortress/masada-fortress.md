@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/masada-fortress.svg
 id: "masada-fortress"
 permalink: /fortifications/masada-fortress/
 

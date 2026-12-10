@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/swiss-redoubt.svg
 id: "swiss-redoubt"
 permalink: /strategies/swiss-redoubt/
 

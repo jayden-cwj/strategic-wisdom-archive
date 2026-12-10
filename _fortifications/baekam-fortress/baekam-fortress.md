@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "baekam-fortress"
 permalink: /fortifications/baekam-fortress/
-thumbnail: /assets/images/fortifications/baekam-fortress.jpg
+thumbnail: /assets/images/fortifications/baekam-fortress.svg
 
 # Bilingual Metadata
 title_en: "Baekam Fortress"

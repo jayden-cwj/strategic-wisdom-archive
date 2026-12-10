@@ -2,7 +2,7 @@
 layout: fortification-template
 id: "great-wall"
 permalink: /fortifications/great-wall/
-thumbnail: /assets/images/fortifications/great-wall.jpg
+thumbnail: /assets/images/fortifications/great-wall.svg
 
 # Bilingual Metadata
 title_en: "The Great Wall of China"

@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/defense-in-depth-kursk.svg
 id: "defense-in-depth-kursk"
 permalink: /strategies/defense-in-depth-kursk/
 

@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/hakikjin-naval-defense.svg
 id: "hakikjin-naval-defense"
 permalink: /strategies/hakikjin-naval-defense/
 

@@ -1,5 +1,6 @@
 ---
 layout: strategy-template
+thumbnail: /assets/images/strategies/fabian-strategy.svg
 id: "fabian-strategy"
 permalink: /strategies/fabian-strategy/
 

@@ -1,5 +1,6 @@
 ---
 layout: fortification-template
+thumbnail: /assets/images/fortifications/himeji-castle.svg
 id: "himeji-castle"
 permalink: /fortifications/himeji-castle/
 
