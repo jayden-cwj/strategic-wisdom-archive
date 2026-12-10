@@ -5,7 +5,7 @@ title_ko: "전략 논리 시뮬레이터"
 permalink: /simulator/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">🧮 Interactive Defense Modeling</span>
@@ -22,7 +22,7 @@ permalink: /simulator/
     </div>
 </section>
 
-<div class="simulator-container container">
+<div class="simulator-container container" markdown="0">
     <!-- Historical Presets Strip -->
     <div class="presets-bar">
         <div class="presets-header">
@@ -180,7 +180,7 @@ permalink: /simulator/
     </div>
 </div>
 
-<script>
+<script markdown="0">
 (function() {
     const metrics = {
         deterrence: 60,
@@ -427,7 +427,7 @@ permalink: /simulator/
 })();
 </script>
 
-<style>
+<style markdown="0">
 .simulator-container {
     padding-bottom: 3.5rem;
 }

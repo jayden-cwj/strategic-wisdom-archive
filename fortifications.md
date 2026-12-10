@@ -5,7 +5,7 @@ title_ko: "방어 구조"
 permalink: /fortifications/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">🏰 Architectural Defense Catalog</span>
@@ -22,7 +22,7 @@ permalink: /fortifications/
     </div>
 </section>
 
-<div class="dashboard container">
+<div class="dashboard container" markdown="0">
     <div class="collection-filters">
         <div class="search-box">
             <span class="search-icon" aria-hidden="true">🔍</span>
@@ -138,7 +138,7 @@ permalink: /fortifications/
     </section>
 </div>
 
-<script>
+<script markdown="0">
 document.addEventListener('DOMContentLoaded', function() {
     const grid = document.getElementById('fortifications-grid');
     const searchInput = document.getElementById('fort-search');

@@ -5,7 +5,7 @@ title_ko: "전략 시스템"
 permalink: /strategies/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">⚔️ Doctrine &amp; Tactical Systems</span>
@@ -22,7 +22,7 @@ permalink: /strategies/
     </div>
 </section>
 
-<div class="dashboard container">
+<div class="dashboard container" markdown="0">
     <div class="collection-filters">
         <div class="search-box">
             <span class="search-icon" aria-hidden="true">🔍</span>
@@ -125,7 +125,7 @@ permalink: /strategies/
     </section>
 </div>
 
-<script>
+<script markdown="0">
 document.addEventListener('DOMContentLoaded', function() {
     const grid = document.getElementById('strategies-grid');
     const searchInput = document.getElementById('strat-search');

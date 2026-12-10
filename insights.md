@@ -5,7 +5,7 @@ title_ko: "지혜 연대기"
 permalink: /insights/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">📖 Bilingual Strategic Essays</span>
@@ -22,7 +22,7 @@ permalink: /insights/
     </div>
 </section>
 
-<div class="insights-page container">
+<div class="insights-page container" markdown="0">
     <div class="insights-grid">
         {% assign sorted_insights = site.insights | sort: 'date' | reverse %}
         {% for insight in sorted_insights %}
@@ -77,7 +77,7 @@ permalink: /insights/
     </div>
 </div>
 
-<style>
+<style markdown="0">
 .insights-page {
     padding-bottom: 3.5rem;
 }

@@ -5,7 +5,7 @@ title_ko: "군사 역사"
 permalink: /military-history/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">📜 Chronological Archive of Conflicts</span>
@@ -22,7 +22,7 @@ permalink: /military-history/
     </div>
 </section>
 
-<div class="military-history-page container">
+<div class="military-history-page container" markdown="0">
     <div class="historical-timeline">
         <div class="era-filter-container">
             <span class="filter-label lang-en-only">Filter by Era</span>
@@ -176,7 +176,7 @@ permalink: /military-history/
     </div>
 </div>
 
-<style>
+<style markdown="0">
 .military-history-page {
     padding-bottom: 3rem;
 }
@@ -314,7 +314,7 @@ permalink: /military-history/
 }
 </style>
 
-<script>
+<script markdown="0">
 document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.era-filter-btn');
     const eraSections = document.querySelectorAll('.era-section');

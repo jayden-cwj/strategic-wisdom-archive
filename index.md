@@ -4,7 +4,7 @@ title_en: "Home"
 title_ko: "홈"
 ---
 
-<section class="home-hero">
+<section class="home-hero" markdown="0">
     <div class="container hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">🛡️ Global Defense &amp; Strategy Archive</span>
@@ -59,7 +59,7 @@ title_ko: "홈"
     </div>
 </section>
 
-<div class="dashboard container">
+<div class="dashboard container" markdown="0">
     <!-- Interactive Tools -->
     <section class="collection-section">
         <div class="section-header">
@@ -330,7 +330,7 @@ title_ko: "홈"
     </section>
 </div>
 
-<style>
+<style markdown="0">
 .home-hero {
     position: relative;
     padding: 4.5rem 0 3.75rem;

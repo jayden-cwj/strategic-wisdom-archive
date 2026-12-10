@@ -5,7 +5,7 @@ title_ko: "글로벌 방어 지도"
 permalink: /map/
 ---
 
-<section class="page-hero">
+<section class="page-hero" markdown="0">
     <div class="container page-hero-inner">
         <div class="page-eyebrow">
             <span class="lang-en-only">🗺️ Geospatial Strategic Cartography</span>
@@ -22,7 +22,7 @@ permalink: /map/
     </div>
 </section>
 
-<div class="map-page container">
+<div class="map-page container" markdown="0">
     <div class="map-toolbar">
         <div class="toolbar-group">
             <span class="toolbar-label lang-en-only">Type</span>
@@ -82,11 +82,11 @@ permalink: /map/
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" markdown="0"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
 
-<script>
+<script markdown="0">
 (function() {
     const defenseData = [
         {% for fort in site.fortifications %}
@@ -327,7 +327,7 @@ permalink: /map/
 })();
 </script>
 
-<style>
+<style markdown="0">
 .map-page {
     padding-bottom: 3.5rem;
 }
