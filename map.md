@@ -145,20 +145,16 @@ permalink: /map/
 
     const map = L.map('defense-map', { zoomControl: true }).setView([38.0, 62.0], 3);
 
-    const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 19
-    });
-
-    const lightLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        subdomains: 'abcd',
+    // CARTO's free basemaps now require an API key, so use OpenStreetMap tiles
+    // (no key needed) and derive the dark theme with a CSS filter.
+    const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19
     });
 
     let isDarkTiles = true;
-    darkLayer.addTo(map);
+    tileLayer.addTo(map);
+    document.getElementById('defense-map').classList.add('dark-tiles');
 
     const fortIcon = L.divIcon({
         html: '<div class="custom-marker fortification">🏰</div>',
@@ -312,14 +308,8 @@ permalink: /map/
         document.getElementById('fitAllBtn').addEventListener('click', fitAllMarkers);
 
         document.getElementById('tileToggleBtn').addEventListener('click', function() {
-            if (isDarkTiles) {
-                map.removeLayer(darkLayer);
-                lightLayer.addTo(map);
-            } else {
-                map.removeLayer(lightLayer);
-                darkLayer.addTo(map);
-            }
             isDarkTiles = !isDarkTiles;
+            document.getElementById('defense-map').classList.toggle('dark-tiles', isDarkTiles);
         });
 
         document.addEventListener('languageChanged', renderMapAndList);
@@ -395,6 +385,10 @@ permalink: /map/
     grid-template-columns: 1fr 320px;
     gap: 1.25rem;
     align-items: stretch;
+}
+
+#defense-map.dark-tiles .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
 }
 
 #defense-map {
