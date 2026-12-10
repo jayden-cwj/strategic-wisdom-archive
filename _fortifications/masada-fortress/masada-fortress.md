@@ -66,8 +66,8 @@ famous_siege:
   defender_ko: "엘레아자르 벤 야이르가 이끈 유대 저항군 (약 960명)"
   attacker_en: "Roman Legio X Fretensis under Lucius Flavius Silva (~8,000 troops)"
   attacker_ko: "루키우스 플라비우스 실바의 로마 제10군단 (약 8,000명)"
-  outcome_en: "Romans constructed a 114 m siege ramp to breach the wall; defenders chose mass defiance over capture"
-  outcome_ko: "로마군이 높이 114m의 거대 토루를 쌓아 성벽 돌파; 저항군은 포로가 되기를 거부하며 최후를 맞이함"
+  outcome_en: "Romans built a massive earth-and-stone siege ramp against the western face to reach the wall; defenders chose mass defiance over capture"
+  outcome_ko: "로마군이 서쪽 사면에 흙과 돌로 거대한 공성 토루를 쌓아 성벽에 접근; 저항군은 포로가 되기를 거부하며 최후를 맞이함"
 
 defense_features:
   - feature_en: "400-meter vertical cliff faces isolating the plateau on all sides"
